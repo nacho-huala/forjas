@@ -25,6 +25,8 @@ Cinco skills en español para que Claude diseñe, construya, audite y documente 
 
 Instala las cinco: se apoyan entre sí. Los scripts usan Python 3.9 o superior; solo `revisar_movimiento.py` necesita además Playwright.
 
+**Opcional: [graphify](https://github.com/Graphify-Labs/graphify).** En proyectos ya creados de tamaño mediano o grande, `forja-docs` puede usarlo para ver qué depende de qué. Pregunta antes de instalarlo y no lo necesita para funcionar.
+
 ## Usar
 
 No hay comandos que aprender. Dos formas de partir:

@@ -17,6 +17,8 @@ Lee `memory/STATE.md`, el flujo que se modifica en `docs/flujos/` y las decision
 
 Si resulta ser una sola, derívalo y termina aquí.
 
+Si se toca algo muy usado, averigua antes quién depende de ello: búsqueda de texto y, si está instalado, graphify.
+
 ## 2. Contrato primero
 Escribe en `docs/flujos/<nombre>.md` los pasos, lo que viaja entre pantalla y API, y qué pasa si falla. Diez líneas. Si el cambio es grande o ambiguo, muéstralo antes de construir; si es claro, avanza.
 

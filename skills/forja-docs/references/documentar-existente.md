@@ -9,6 +9,8 @@ python3 $S/revisar_docs.py .
 ```
 El inventario da tecnologías, comandos, carpetas, archivos que más cambian, rutas, tareas, variables y documentos. Son pistas por patrón: pueden fallar.
 
+Si el repo es mediano o grande, `mapa-del-codigo.md` explica cómo ver qué depende de qué con graphify, si el usuario lo acepta.
+
 ## 2. Leer lo que manda
 En este orden, y para antes si ya entiendes el sistema:
 1. README y documentos vigentes. Anota qué afirman, para contrastarlo.

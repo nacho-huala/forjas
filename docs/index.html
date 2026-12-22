@@ -107,6 +107,7 @@ table{width:100%;border-collapse:collapse;margin-top:24px}th{text-align:left;fon
 </tbody></table><div class="two"><div><h3>Antes de la primera vez</h3><p>En Claude Code, escribe <code>/plugin marketplace add nacho-huala/forjas</code> y después <code>/plugin install forjas@nacho-huala</code>. En la app de Claude, usa los archivos <code>.skill</code> de <a href="https://github.com/nacho-huala/forjas/tree/main/descargas">la carpeta descargas</a>. Instala las cinco: se apoyan entre sí.</p></div>
 <div><h3>Antes de tocar nada</h3><p>Trabaja en una rama de git, ten un respaldo reciente y consigue una copia de la base para probar. Si no la tienes, dilo al empezar.</p></div>
 <div><h3>Tu orden se respeta</h3><p>Si el repo ya tiene su forma de documentar, nombrar o versionar, las forjas la siguen. Cuéntales las costumbres que no se ven en el código.</p></div>
+<div><h3>Si el proyecto es mediano o grande</h3><p>Pueden apoyarse en <a href="https://github.com/Graphify-Labs/graphify">graphify</a>, un mapa de qué depende de qué. Es opcional: te preguntan antes de instalarlo y lo guardan fuera del repo.</p></div>
 <div><h3>Un área por chat</h3><p>Varias auditorías juntas dan decenas de tareas y ninguna mejora. Parte por una y continúa en un chat nuevo con «sigamos con el proyecto».</p></div></div></section>
 <style>
 .trip{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,.8fr);gap:8px 36px;padding-block:26px;border-top:2px solid var(--ink)}
@@ -234,6 +235,7 @@ const L=[
 ["b","forja-docs","Crear un sitio para el equipo","Genera el sitio de documentación con nuestro sistema de diseño. Lo leerán {personas que no programan}. Muestra la base por partes ({clientes, órdenes, inventario}), los flujos principales y lo pendiente.","Una página HTML que se regenera desde los documentos."],
 ["b","forja-docs","Que siempre quede documentado","Agrega la regla de documentar al {CLAUDE.md} de este repo. Explícame también el aviso automático: qué ejecuta, cuándo y cómo se quita. No lo instales hasta que te diga.","La regla queda puesta; el aviso, a tu decisión."],
 ["n","forja-docs","Partir con el repo ordenado","Prepara este repo nuevo con forja-docs: README, CLAUDE.md, decisiones y memoria. El proyecto es {una app de reservas de canchas en TypeScript}. No llenes archivos con títulos vacíos: crea solo lo que ya tenga contenido.","La base documentada desde el primer día."],
+["e","forja-docs","Ver qué se rompe antes de cambiar","Quiero cambiar {la función que calcula el total de una orden}. Con forja-docs, dime todo lo que depende de ella. Usa graphify si ayuda, pero confirma con una búsqueda de texto lo que él no ve: {permisos, tareas en segundo plano, SQL y llamadas desde la pantalla}.","La lista de lo que hay que revisar, comprobada."],
 ["e","forja-docs","Revisar documentación vieja","La documentación de este repo es de {hace un año}. Compárala con el código: qué es falso, qué falta y qué sobra. Prueba los comandos del README. Corrige lo comprobable y pregúntame lo demás.","Documentos que vuelven a ser ciertos."]
 ];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),$=s=>document.querySelector(s);

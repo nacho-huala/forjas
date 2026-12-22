@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 OMITIR = {"node_modules", ".git", ".venv", "venv", "dist", "build", ".next", "out", "coverage", "__pycache__", "vendor", "target",
-          ".turbo", ".cache", ".mypy_cache", ".pytest_cache", ".ruff_cache", "site-packages", ".idea", ".vscode", "bin", "obj"}
+          ".turbo", ".cache", ".mypy_cache", ".pytest_cache", ".ruff_cache", "site-packages", ".idea", ".vscode", "bin", "obj", "graphify-out"}
 CODIGO = {".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".go", ".rs", ".java", ".cs", ".rb", ".php", ".sql", ".vue", ".svelte", ".kt"}
 AMB = [r"process\.env\.([A-Z][A-Z0-9_]{2,})", r"process\.env\[['\"]([A-Z][A-Z0-9_]{2,})", r"import\.meta\.env\.([A-Z][A-Z0-9_]{2,})",
        r"os\.environ(?:\.get\(|\[)\s*['\"]([A-Z][A-Z0-9_]{2,})", r"os\.getenv\(\s*['\"]([A-Z][A-Z0-9_]{2,})", r"Environment\.GetEnvironmentVariable\(\"([A-Z][A-Z0-9_]{2,})"]

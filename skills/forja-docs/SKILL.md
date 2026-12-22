@@ -19,6 +19,7 @@ Los scripts están en `scripts/` de esta skill (Python 3.9+, sin dependencias). 
 | "actualiza la memoria", "haz un checkpoint", fin de una tarea grande | **Checkpoint** | `references/memoria.md` |
 | "¿en qué quedamos?", "¿qué está pendiente?" | **Estado** | abajo; no cargues nada más |
 | "que quede documentado siempre", hooks, CI, o terminar el trabajo de otra forja | **Enganche** | `references/enganche.md` |
+| Repo mediano o grande, "¿qué se rompe si cambio esto?", graphify | **Mapa del código** (opcional) | `references/mapa-del-codigo.md` |
 | README | **README** | `references/readme.md` |
 | "hazlo visual", "para el equipo", "web", ver la base o los flujos | **Sitio** | `references/sitio.md`, y según el contenido `references/datos.md` o `references/flujos-y-diagramas.md` |
 
