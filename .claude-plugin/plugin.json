@@ -4,5 +4,6 @@
   "author": { "name": "Nacho Huala", "url": "https://github.com/nacho-huala" },
   "homepage": "https://github.com/nacho-huala/forjas",
   "repository": "https://github.com/nacho-huala/forjas",
+  "license": "MIT",
   "keywords": ["design-system", "database", "backend", "documentation", "español"]
 }

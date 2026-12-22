@@ -64,4 +64,4 @@ Las librerías que recomiendan (shadcn/ui, Arc, beUI, affectUI, BoardUI, Astryx,
 
 ## Licencia
 
-Por definir. Mientras no haya un archivo `LICENSE`, el autor conserva todos los derechos.
+[MIT](LICENSE). Puedes usarlas, modificarlas y compartirlas, también en proyectos comerciales, si conservas el aviso de autoría.
