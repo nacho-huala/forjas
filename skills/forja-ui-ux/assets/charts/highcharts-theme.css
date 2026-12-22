@@ -1,0 +1,38 @@
+/* Conecta Highcharts 13 con los tokens del sistema.
+   Cambia los nombres de la derecha por los del proyecto.
+   Cárgalo una vez, después de los tokens. */
+:root {
+  --highcharts-color-0: var(--chart-1);
+  --highcharts-color-1: var(--chart-2);
+  --highcharts-color-2: var(--chart-3);
+  --highcharts-color-3: var(--chart-4);
+  --highcharts-color-4: var(--chart-5);
+  --highcharts-color-5: var(--chart-6);
+  /* Más de seis series: agrupa en "Otros". Estas repiten para no mostrar
+     colores ajenos al sistema. */
+  --highcharts-color-6: var(--chart-1);
+  --highcharts-color-7: var(--chart-2);
+  --highcharts-color-8: var(--chart-3);
+  --highcharts-color-9: var(--chart-4);
+
+  --highcharts-background-color: var(--color-surface);
+
+  /* neutral: de 100 (texto principal) a 3 (fondo más tenue) */
+  --highcharts-neutral-color-100: var(--color-foreground);
+  --highcharts-neutral-color-80: var(--color-foreground);
+  --highcharts-neutral-color-60: var(--color-foreground-muted);
+  --highcharts-neutral-color-40: var(--color-foreground-muted);
+  --highcharts-neutral-color-20: var(--color-border);
+  --highcharts-neutral-color-10: var(--color-border);
+  --highcharts-neutral-color-5: var(--color-surface-muted);
+  --highcharts-neutral-color-3: var(--color-surface-muted);
+
+  --highcharts-highlight-color-100: var(--color-primary);
+  --highcharts-highlight-color-80: var(--color-primary);
+  --highcharts-highlight-color-60: var(--color-primary);
+  --highcharts-highlight-color-20: var(--color-surface-muted);
+  --highcharts-highlight-color-10: var(--color-surface-muted);
+
+  --highcharts-positive-color: var(--color-success);
+  --highcharts-negative-color: var(--color-danger);
+}

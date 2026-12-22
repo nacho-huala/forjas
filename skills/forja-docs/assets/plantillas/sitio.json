@@ -1,0 +1,23 @@
+{
+  "titulo": "Nombre del proyecto",
+  "repo": "https://github.com/organizacion/repo",
+  "rama": "main",
+  "excluir": [],
+  "sistema_de_diseno": {
+    "css": ["frontend/src/app/globals.css"],
+    "variables": {
+      "fondo": "var(--background)",
+      "superficie": "var(--muted)",
+      "tinta": "var(--foreground)",
+      "tenue": "var(--muted-foreground)",
+      "linea": "var(--border)",
+      "acento": "var(--primary)",
+      "sobre-acento": "var(--primary-foreground)",
+      "alerta": "var(--destructive)",
+      "fuente": "var(--font-sans), sans-serif",
+      "radio": "var(--radius)"
+    },
+    "fuentes": [],
+    "modo_oscuro": true
+  }
+}

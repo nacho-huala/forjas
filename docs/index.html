@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo usar las forjas</title>
+<meta name="claude:search" content="Guía en español para usar cinco skills de desarrollo web: forja, forja-docs, forja-db, forja-backend y forja-ui-ux. Se divide en dos: proyecto nuevo y proyecto ya creado. Cada parte tiene su mapa del recorrido, a cuál llamar, cómo escribir una buena instrucción y ejemplos para copiar con filtro por skill. Manual o cheat sheet de prompts con aspecto de carta topográfica.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#143341);--land:light-dark(#fbfbf2,#0d1c24);--cont:light-dark(#a8551b,#e2a276);--ink:light-dark(#13242e,#eaf1ee);--route:light-dark(#d6127e,#ff6bb3);--soft:light-dark(#47596380,#9fb4bd66);--dim:light-dark(#3d4f5a,#b4c5cb);--inv:light-dark(#fbfbf2,#0d1c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--land);color:var(--ink);font:400 17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;line-height:1.25}
+p{margin:.5em 0 0;max-width:68ch}.lead{font-size:clamp(17px,2vw,20px)}
+a{color:inherit;text-underline-offset:3px}code{font:600 .9em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button,.scroll a{font:600 16px/1.2 Overpass,"Segoe UI",sans-serif;min-height:44px}:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+blockquote{margin:0;white-space:pre-line}mark{background:none;color:inherit;border-bottom:2px dotted var(--route)}
+.scroll{overflow-x:auto}.scroll a{flex:none}.blue{background:var(--sea)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px}.stack td{border:0!important;padding:2px 0!important}.stack tbody tr{border-top:1px solid var(--soft)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[data-v]{display:none}:root[data-p=n] [data-v=n],:root[data-p=e] [data-v=e]{display:revert}:root:not([data-p]) [data-v]{display:revert}
+</style>
+<script>{const d=document.documentElement,h=location.hash.slice(1);let p="n";try{p=localStorage.getItem("forjas-parte")||p}catch{}d.dataset.p=/(^|-)(e|existente)$/.test(h)?"e":/(^|-)(n|nuevo)$/.test(h)?"n":p}</script></head><body>
+<style>
+.sw{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr 1fr;background:var(--ink)}
+.sw a{color:var(--inv);text-decoration:none;font-weight:800;font-size:clamp(17px,2.2vw,21px);min-height:58px;display:grid;place-content:center;text-align:center;padding:8px 12px 6px;line-height:1.15}
+.sw a:hover{text-decoration:underline}.sw a[aria-current=true]{background:var(--route);color:light-dark(#fff,#13242e)}
+.nav{background:var(--ink);color:var(--inv);padding-inline:max(5vw,16px)}.nav div{display:flex;gap:26px;max-width:1180px;margin:auto}.nav a{text-decoration:none;white-space:nowrap;display:flex;align-items:center}.nav a:hover{text-decoration:underline}
+#lista article[hidden]{display:none}
+</style>
+<nav class="sw" aria-label="Tipo de proyecto"><a href="#nuevo" data-to="n">Proyecto nuevo</a><a href="#existente" data-to="e">Proyecto ya creado</a></nav>
+<style>
+header{background:var(--sea);padding-bottom:0}#existente{background:var(--sea)}
+.map{position:relative;height:clamp(380px,34vw,430px);margin-top:20px;max-width:none;margin-inline:calc(-1*max(5vw,16px))}
+.map svg{position:absolute;inset:0;width:100%;height:100%;fill:none}.map svg *{vector-effect:non-scaling-stroke}
+.nar{display:none}.map a{position:absolute;left:var(--x);top:var(--y);width:13.4%;margin-left:-6.7%;text-align:center;text-decoration:none;font-size:14px;line-height:1.3;padding-top:20px}
+.map a::before{content:"";position:absolute;left:50%;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--land);border:5px solid var(--route)}
+.map a:hover b{text-decoration:underline}.map b{display:block;font-size:17px;font-weight:800}.map .stop::before{background:var(--route);box-shadow:0 0 0 4px var(--land)}
+.key{font-size:15px;margin:0;padding:12px 0 0;max-width:none}
+@media(min-width:861px){.map .up{transform:translateY(-100%);padding:0 0 20px}.map .up::before{top:100%}}
+@media(max-width:860px){.wide{display:none}.nar{display:block}.map{height:640px}.map a{left:var(--mx);top:var(--my);width:auto;right:16px;margin:-13px 0 0 26px;padding:0;text-align:left}.map a::before{left:-26px;top:13px}}
+</style>
+<header id="nuevo" data-v="n"><h1>Cuéntale tu idea a forja y ella llama a las demás</h1><p class="lead"><code>forja</code> dirige el proyecto. Otras cuatro skills saben de datos, backend, interfaz y documentación, y entran cuando les toca.</p><p class="key">Los puntos llenos son las paradas donde se espera tu decisión. Junto a cada nombre está lo que queda escrito en el proyecto. Toca una parada para ver qué decir.</p><nav class="map" aria-label="Recorrido">
+<svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path fill="var(--land)" d="M0 62C5 40 12 18 24 14S42 6 53 5S70 12 80 6S96 12 100 20V100H0Z"/>
+<g stroke="var(--cont)" stroke-width="1.2" opacity=".42"><path d="M0 72C6 48 13 26 25 22S42 14 53 13S70 20 80 14S95 21 100 30"/><path d="M0 84C8 60 14 36 25 31S43 22 53 21S70 29 80 23S94 30 100 41"/><path d="M4 100C10 74 16 48 27 43S43 34 53 33S70 42 80 36S92 42 100 56"/><path d="M14 100C17 82 22 66 30 60S44 50 53 49S69 59 79 53S90 58 97 78S99 94 99 100"/><path d="M26 100C28 88 32 80 38 76S47 68 54 68S68 78 77 73S86 78 89 100"/><path d="M42 100C44 91 49 86 55 86S66 93 74 91S80 95 81 100"/></g>
+<path stroke="var(--route)" stroke-width="6" stroke-linecap="round" d="M8 66C13 66 16 36 22 36S30 62 36 62S44 27 50 27S58 58 64 58S72 26 78 26S87 52 92 52"/></svg>
+<svg class="nar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path fill="var(--land)" d="M0 6C18 0 34 3 52 1S88 4 100 2V100H0Z"/>
+<g stroke="var(--cont)" stroke-width="1.2" opacity=".3"><path d="M100 10C82 14 72 24 78 38S96 60 84 74S70 92 74 100"/><path d="M100 18C88 24 82 30 86 40S100 58 92 72S82 92 85 100"/><path d="M0 14C6 26 4 40 6 52S4 80 6 100"/></g>
+<path stroke="var(--route)" stroke-width="6" stroke-linecap="round" d="M8 8C8 15 14 15 14 22S7 29 7 36S15 43 15 50S8 57 8 64S14 71 14 78S8 85 8 92"/></svg>
+<a class="stop " href="#acuerdo-n" style="--x:8%;--y:66%;--mx:8%;--my:8%"><b>Acuerdo</b>docs/BRIEF.md</a>
+<a class="up" href="#cimientos-n" style="--x:22%;--y:36%;--mx:14%;--my:22%"><b>Cimientos</b>README y flujos</a>
+<a class="stop " href="#datos-n" style="--x:36%;--y:62%;--mx:7%;--my:36%"><b>Datos</b>esquema.dbml</a>
+<a class="stop up" href="#backend-n" style="--x:50%;--y:27%;--mx:15%;--my:50%"><b>Backend</b>contrato de la API</a>
+<a class="stop " href="#interfaz-n" style="--x:64%;--y:58%;--mx:8%;--my:64%"><b>Interfaz</b>DESIGN.md</a>
+<a class="stop up" href="#primer-n" style="--x:78%;--y:26%;--mx:14%;--my:78%"><b>Primer recorrido</b>un flujo real</a>
+<a class="" href="#resto-n" style="--x:92%;--y:52%;--mx:8%;--my:92%"><b>Los demás</b>decisiones y sitio</a>
+</nav></header>
+<header id="existente" data-v="e"><h1>Primero entender el proyecto, después mejorarlo</h1><p class="lead">Tu app ya funciona para alguien. Las forjas la leen antes de tocarla, te muestran qué conviene arreglar y cambian una cosa por vez.</p><p class="key">Los puntos llenos son las paradas donde se espera tu decisión. Junto a cada nombre está lo que queda escrito en el proyecto. Toca una parada para ver qué decir.</p><nav class="map" aria-label="Recorrido">
+<svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path fill="var(--land)" d="M0 62C5 40 12 18 24 14S42 6 53 5S70 12 80 6S96 12 100 20V100H0Z"/>
+<g stroke="var(--cont)" stroke-width="1.2" opacity=".42"><path d="M0 72C6 48 13 26 25 22S42 14 53 13S70 20 80 14S95 21 100 30"/><path d="M0 84C8 60 14 36 25 31S43 22 53 21S70 29 80 23S94 30 100 41"/><path d="M4 100C10 74 16 48 27 43S43 34 53 33S70 42 80 36S92 42 100 56"/><path d="M14 100C17 82 22 66 30 60S44 50 53 49S69 59 79 53S90 58 97 78S99 94 99 100"/><path d="M26 100C28 88 32 80 38 76S47 68 54 68S68 78 77 73S86 78 89 100"/><path d="M42 100C44 91 49 86 55 86S66 93 74 91S80 95 81 100"/></g>
+<path stroke="var(--route)" stroke-width="6" stroke-linecap="round" d="M8 66C13 66 16 36 22 36S30 62 36 62S44 27 50 27S58 58 64 58S72 26 78 26S87 52 92 52"/></svg>
+<svg class="nar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path fill="var(--land)" d="M0 6C18 0 34 3 52 1S88 4 100 2V100H0Z"/>
+<g stroke="var(--cont)" stroke-width="1.2" opacity=".3"><path d="M100 10C82 14 72 24 78 38S96 60 84 74S70 92 74 100"/><path d="M100 18C88 24 82 30 86 40S100 58 92 72S82 92 85 100"/><path d="M0 14C6 26 4 40 6 52S4 80 6 100"/></g>
+<path stroke="var(--route)" stroke-width="6" stroke-linecap="round" d="M8 8C8 15 14 15 14 22S7 29 7 36S15 43 15 50S8 57 8 64S14 71 14 78S8 85 8 92"/></svg>
+<a class="" href="#foto-e" style="--x:8%;--y:66%;--mx:8%;--my:8%"><b>Foto</b>ARCHITECTURE.md</a>
+<a class="stop up" href="#duele-e" style="--x:22%;--y:36%;--mx:14%;--my:22%"><b>Qué duele</b>docs/BRIEF.md</a>
+<a class="" href="#auditoria-e" style="--x:36%;--y:62%;--mx:7%;--my:36%"><b>Auditoría</b>audit/db/ y otras</a>
+<a class="stop up" href="#plan-e" style="--x:50%;--y:27%;--mx:15%;--my:50%"><b>Un solo plan</b>ACTIVE_PLAN.md</a>
+<a class="stop " href="#arreglos-e" style="--x:64%;--y:58%;--mx:8%;--my:64%"><b>Arreglos</b>uno por vez</a>
+<a class="up" href="#nuevo-e" style="--x:78%;--y:26%;--mx:14%;--my:78%"><b>Lo nuevo</b>docs/flujos/</a>
+<a class="" href="#aldia-e" style="--x:92%;--y:52%;--mx:8%;--my:92%"><b>Al día</b>memory/STATE.md</a>
+</nav></header>
+<div data-v="n"><nav class="nav" aria-label="Secciones"><div class="scroll"><a href="#elegir-n">A cuál llamar</a><a href="#viaje-n">El recorrido</a><a href="#escribir-n">Escribir bien</a><a href="#biblioteca">Instrucciones para copiar</a><a href="#durante">Mientras trabaja</a><a href="#archivos">Dónde queda todo</a><a href="#problemas">Si algo falla</a></div></nav></div><div data-v="e"><nav class="nav" aria-label="Secciones"><div class="scroll"><a href="#elegir-e">A cuál llamar</a><a href="#viaje-e">El recorrido</a><a href="#escribir-e">Escribir bien</a><a href="#biblioteca">Instrucciones para copiar</a><a href="#durante">Mientras trabaja</a><a href="#archivos">Dónde queda todo</a><a href="#problemas">Si algo falla</a></div></nav></div>
+<style>
+table{width:100%;border-collapse:collapse;margin-top:24px}th{text-align:left;font-weight:600;color:var(--dim);font-size:15px}td,th{padding:12px 20px 12px 0;vertical-align:top}tbody tr{border-top:1px solid var(--soft)}td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:28px}
+</style>
+<section id="elegir-n" data-v="n"><h2>A cuál llamar</h2><p>Si vas a construir la app completa, siempre a <code>forja</code>. Llama directo a otra solo cuando esa capa es todo lo que necesitas.</p><table class="stack"><thead><tr><th>Partes con</th><th>Llama a</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Una idea y nada de código</td><td><code>forja</code></td><td>«Quiero partir un proyecto desde cero»</td></tr>
+<tr><td>Algo chico para ti</td><td><code>forja</code></td><td>«En versión mínima, lo quiero hoy»</td></tr>
+<tr><td>Solo la base de datos</td><td><code>forja-db</code></td><td>«¿Qué base uso para 120 sensores?»</td></tr>
+<tr><td>Solo una API, sin pantallas</td><td><code>forja-backend</code></td><td>«Crea una API en FastAPI para…»</td></tr>
+<tr><td>Solo el diseño, sin app todavía</td><td><code>forja-ui-ux</code></td><td>«Crea el sistema de diseño de…»</td></tr>
+<tr><td>Solo un repo bien ordenado</td><td><code>forja-docs</code></td><td>«Prepara la documentación de este repo nuevo»</td></tr>
+</tbody></table>
+<h3 style="margin-top:44px">Cuánto camino hace falta</h3><table class="stack"><thead><tr><th>Lo que construyes</th><th>Paradas que conviene hacer</th><th>Chats</th></tr></thead><tbody>
+<tr><td>Prueba o herramienta personal</td><td>Un acuerdo breve y directo al primer recorrido</td><td>Uno</td></tr>
+<tr><td>Producto chico, menos de 10 pantallas</td><td>Datos y backend juntos; las demás, completas</td><td>Dos o tres</td></tr>
+<tr><td>Producto con clientes o datos sensibles</td><td>Todas, con revisión antes de salir</td><td>Uno por fase</td></tr>
+</tbody></table><div class="two"><div><h3>Antes de la primera vez</h3><p>En Claude Code, escribe <code>/plugin marketplace add nacho-huala/forjas</code> y después <code>/plugin install forjas@nacho-huala</code>. En la app de Claude, usa los archivos <code>.skill</code> de <a href="https://github.com/nacho-huala/forjas/tree/main/descargas">la carpeta descargas</a>. Instala las cinco: se apoyan entre sí.</p></div>
+<div><h3>Un chat por fase</h3><p>El avance queda en el proyecto, no en la conversación. Al cerrar una fase larga, abre un chat nuevo en la misma carpeta y di «sigamos con el proyecto».</p></div></div></section>
+<section id="elegir-e" data-v="e"><h2>A cuál llamar</h2><p>La mayoría de las veces basta la skill de esa capa. Usa <code>forja</code> cuando quieras ordenar el proyecto completo o agregar algo que cruza varias capas.</p><table class="stack"><thead><tr><th>Tienes</th><th>Llama a</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Un repo heredado que nadie entiende</td><td><code>forja</code></td><td>«Adopta este repo»</td></tr>
+<tr><td>Una funcionalidad nueva que toca base, API y pantalla</td><td><code>forja</code></td><td>«Agrega cupones, de punta a punta»</td></tr>
+<tr><td>Lentitud, bloqueos, tablas que crecen</td><td><code>forja-db</code></td><td>«El listado demora 8 segundos»</td></tr>
+<tr><td>Errores, permisos dudosos, tareas pesadas</td><td><code>forja-backend</code></td><td>«Revisa si alguien puede ver órdenes ajenas»</td></tr>
+<tr><td>Pantallas que no se parecen entre sí</td><td><code>forja-ui-ux</code></td><td>«Cada pantalla usa un botón distinto»</td></tr>
+<tr><td>Falta documentación, o está vieja</td><td><code>forja-docs</code></td><td>«Documenta este repo»</td></tr>
+</tbody></table>
+<h3 style="margin-top:44px">Cuánto pedir</h3><table class="stack"><thead><tr><th>Alcance</th><th>Qué decir</th><th>Qué pasa</th></tr></thead><tbody>
+<tr><td>Un arreglo puntual</td><td>«Es un cambio puntual, sin plan ni entrevista»</td><td>Lo hace y lo comprueba</td></tr>
+<tr><td>Un área</td><td>«Audita la base, en solo lectura»</td><td>Un plan con tareas numeradas; no cambia nada</td></tr>
+<tr><td>El proyecto completo</td><td>«Adopta este repo con forja»</td><td>El recorrido del mapa, en varios chats</td></tr>
+</tbody></table><div class="two"><div><h3>Antes de la primera vez</h3><p>En Claude Code, escribe <code>/plugin marketplace add nacho-huala/forjas</code> y después <code>/plugin install forjas@nacho-huala</code>. En la app de Claude, usa los archivos <code>.skill</code> de <a href="https://github.com/nacho-huala/forjas/tree/main/descargas">la carpeta descargas</a>. Instala las cinco: se apoyan entre sí.</p></div>
+<div><h3>Antes de tocar nada</h3><p>Trabaja en una rama de git, ten un respaldo reciente y consigue una copia de la base para probar. Si no la tienes, dilo al empezar.</p></div>
+<div><h3>Tu orden se respeta</h3><p>Si el repo ya tiene su forma de documentar, nombrar o versionar, las forjas la siguen. Cuéntales las costumbres que no se ven en el código.</p></div>
+<div><h3>Un área por chat</h3><p>Varias auditorías juntas dan decenas de tareas y ninguna mejora. Parte por una y continúa en un chat nuevo con «sigamos con el proyecto».</p></div></div></section>
+<style>
+.trip{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,.8fr);gap:8px 36px;padding-block:26px;border-top:2px solid var(--ink)}
+.trip:first-of-type{margin-top:28px}.trip h3 span{display:block;font-weight:400;font-size:15px;color:var(--dim);margin-top:4px}.trip p{margin:0}.trip p+p{margin-top:10px}.trip blockquote{font-size:18px;font-weight:600;line-height:1.45}.pz::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--route);margin-right:9px}
+.trip:target{outline:3px solid var(--route);outline-offset:8px}
+@media(max-width:860px){.trip{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section id="viaje-n" data-v="n" class=blue><h2>De la idea a la app, parada por parada</h2><p>Ejemplo inventado: una app para que un taller de bicicletas ordene sus reparaciones. En cada parada va primero lo que dices tú y después lo que recibes.</p><article class="trip" id="acuerdo-n"><h3>Acuerdo<span>forja</span></h3><blockquote>«Quiero partir un proyecto desde cero con forja. Es una app para un taller de bicicletas que hoy anota las reparaciones en papel. Debe poder: recibir una bici, enviar el presupuesto al cliente y avisar cuando esté lista. Los pagos quedan fuera por ahora.»</blockquote><div><p>Hasta ocho preguntas de una vez, y después el acuerdo y el plan por fases.</p><p class="pz">Decides si el acuerdo dice lo que quieres.</p></div></article>
+<article class="trip" id="cimientos-n"><h3>Cimientos<span>forja-docs</span></h3><blockquote>«Aprobado. Sigue con los cimientos.»</blockquote><div><p>README, instrucciones para agentes, memoria del proyecto y cada recorrido escrito antes de construirlo, con lo que puede fallar.</p></div></article>
+<article class="trip" id="datos-n"><h3>Datos<span>forja-db</span></h3><blockquote>«Sigamos con el proyecto. Serán unas 40 órdenes al día, con hasta 6 fotos cada una. Un cliente puede tener varias bicis.»</blockquote><div><p>Motor recomendado con su alternativa, y un modelo con solo lo que usa la primera versión.</p><p class="pz">Decides motor y modelo.</p></div></article>
+<article class="trip" id="backend-n"><h3>Backend<span>forja-backend</span></h3><blockquote>«El modelo está bien. Entran el dueño y tres mecánicos con cuenta propia. El cliente no crea cuenta: abre un enlace para aprobar el presupuesto.»</blockquote><div><p>Arquitectura, acceso, permisos y los endpoints del primer recorrido, con pruebas de lo que debe fallar.</p><p class="pz">Decides arquitectura y acceso.</p></div></article>
+<article class="trip" id="interfaz-n"><h3>Interfaz<span>forja-ui-ux</span></h3><blockquote>«Tema claro y oscuro, el claro es el principal. Lo usan en el celular con las manos sucias: botones grandes y pocos pasos. Te adjunto dos webs que me gustan y una que no.»</blockquote><div><p>Direcciones visuales para elegir y luego colores, tipografía y los componentes del primer recorrido. Esta fase puede ir antes si te urge mostrar algo.</p><p class="pz">Decides la dirección visual.</p></div></article>
+<article class="trip" id="primer-n"><h3>Primer recorrido<span>las tres capas juntas</span></h3><blockquote>«Conecta “recibir una bici” de punta a punta y dime cómo probarlo desde mi celular.»</blockquote><div><p>Un flujo que funciona de verdad, incluidos el error, la pantalla vacía y el caso sin permiso.</p><p class="pz">Lo pruebas. Es el mejor momento para cambiar de idea.</p></div></article>
+<article class="trip" id="resto-n"><h3>Los demás, y salida<span>forja</span></h3><blockquote>«Ahora “enviar el presupuesto”. Cuando estén los tres recorridos, revisa lo que falta antes de que lo use el taller.»</blockquote><div><p>Un recorrido por vez. Al final, revisión de seguridad, un respaldo restaurado de prueba, accesibilidad y documentación. Publicar lo decides tú.</p></div></article></section>
+<section id="viaje-e" data-v="e" class=blue><h2>De un repo heredado a uno que se entiende</h2><p>Ejemplo inventado: la app del taller ya existe, tiene dos años y la usan cuatro personas. En cada parada va primero lo que dices tú y después lo que recibes.</p><article class="trip" id="foto-e"><h3>Foto<span>forja-docs</span></h3><blockquote>«Adopta este repo con forja. Es la app del taller: la hicieron tres personas distintas y nadie documentó nada. Primero entiéndela, sin cambiar código.»</blockquote><div><p>Cómo está armada, dos o tres recorridos reales y las instrucciones para levantarla. Lo que no pudo comprobar queda marcado «Sin confirmar».</p></div></article>
+<article class="trip" id="duele-e"><h3>Qué duele<span>forja</span></h3><blockquote>«Lo peor es el listado de órdenes: demora 8 segundos. No cambies la API, la usa también la app móvil. En marzo queremos agregar pagos. Tenemos una copia de la base para probar.»</blockquote><div><p>Qué conviene auditar primero, y qué puede esperar.</p><p class="pz">Decides qué se revisa.</p></div></article>
+<article class="trip" id="auditoria-e"><h3>Auditoría<span>la skill de cada área</span></h3><blockquote>«Parte por la base de datos, en solo lectura. El backend lo vemos en otro chat.»</blockquote><div><p>Hallazgos con evidencia y tareas numeradas, como DB-01. Todavía no cambia nada.</p></div></article>
+<article class="trip" id="plan-e"><h3>Un solo plan<span>forja</span></h3><blockquote>«Junta los planes en uno. Primero lo que pueda perder datos o dejar entrar a alguien, después la lentitud. Lo visual queda para abril.»</blockquote><div><p>Un orden único, por daño y luego por costo. Lo que no entra queda anotado como pendiente.</p><p class="pz">Decides el orden y lo que queda fuera.</p></div></article>
+<article class="trip" id="arreglos-e"><h3>Arreglos<span>la skill de cada área</span></h3><blockquote>«Ejecuta DB-03. Mide antes y después con la copia de la base.»</blockquote><div><p>Una sola tarea, comprobada, con la forma de volver atrás y su documento al día.</p><p class="pz">Revisas cada cambio antes del siguiente.</p></div></article>
+<article class="trip" id="nuevo-e"><h3>Lo nuevo<span>forja</span></h3><blockquote>«Ahora sí: agrega pagos con tarjeta, de punta a punta. Muéstrame el flujo antes de construir.»</blockquote><div><p>El flujo por escrito y luego base, backend y pantalla, sin romper lo que ya corre.</p></div></article>
+<article class="trip" id="aldia-e"><h3>Al día<span>forja-docs</span></h3><blockquote>«Haz un checkpoint y dime si algún cambio quedó sin documentar.»</blockquote><div><p>Estado, decisiones y pendientes actualizados. La próxima persona, o el próximo chat, parte desde ahí.</p></div></article></section>
+<style>
+.parts{margin:28px auto 0;padding:0}.parts div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 40px;padding-block:14px;border-top:1px solid var(--soft)}.parts dt{font-size:19px;font-weight:600;line-height:1.4}.parts dd{margin:0;color:var(--dim)}.parts dd b{color:var(--cont)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:0;margin-top:20px}.pair blockquote{padding:20px 24px}.pair blockquote:first-child{border:1px solid var(--soft);color:var(--dim)}.pair blockquote:last-child{background:var(--sea)}.pair b{display:block;font-size:15px;margin-bottom:4px}
+@media(max-width:700px){.parts div,.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="escribir-n" data-v="n"><h2>Una buena idea se cuenta con el problema, no con la solución</h2><p>Las skills ya saben de índices, sesiones o contraste. Lo que no pueden adivinar es tu situación. Esta primera instrucción tiene las cinco cosas que ayudan:</p><dl class="parts"><div><dt>«Quiero una app para que un taller de bicicletas ordene sus reparaciones, que hoy anota en papel.</dt><dd><b>Qué problema resuelve,</b> y cómo se arreglan hoy.</dd></div>
+<div><dt>La usarán el dueño y tres mecánicos, casi siempre desde el celular y con las manos sucias.</dt><dd><b>Quién y en qué situación.</b> Suele cambiar el diseño entero.</dd></div>
+<div><dt>Debe poder: recibir una bici, enviar el presupuesto y avisar cuando esté lista.</dt><dd><b>Los recorridos.</b> Con tres a cinco basta. De aquí sale todo lo demás.</dd></div>
+<div><dt>Por ahora quedan fuera los pagos y la tienda.</dt><dd><b>Lo que no va.</b> Evita que el proyecto crezca solo.</dd></div>
+<div><dt>Estará lista cuando el taller pase una semana sin usar papel.»</dt><dd><b>Cómo sabremos que sirve.</b> Permite decir que está terminada.</dd></div></dl><h3 style="margin-top:44px">La misma idea, dicha mejor</h3><div class="pair"><blockquote><b>Débil</b>«Hazme una app de reservas.»</blockquote><blockquote><b>Mejor</b>«Una app para reservar canchas en 5 recintos. Hoy lo hacen por WhatsApp y se topan las horas. Lo principal: ver la semana, reservar en menos de un minuto y que dos personas nunca queden con la misma hora.»</blockquote></div>
+<div class="pair"><blockquote><b>Débil</b>«Quiero un diseño moderno y bonito.»</blockquote><blockquote><b>Mejor</b>«Debe sentirse cercano y ordenado, no como un banco. Te adjunto dos webs que me gustan por el espacio en blanco y una que me parece recargada. Muéstrame tres direcciones antes de construir.»</blockquote></div>
+<div class="pair"><blockquote><b>Débil</b>«Usa la mejor base de datos.»</blockquote><blockquote><b>Mejor</b>«Serán unas 600 reservas al día durante años, y lo más consultado es la disponibilidad de la semana. El equipo solo conoce SQL. Recomienda una y dime qué perdería con la segunda opción.»</blockquote></div></section>
+<section id="escribir-e" data-v="e"><h2>Una buena instrucción cuenta el problema, no la solución</h2><p>Las skills ya saben de índices, sesiones o contraste. Lo que no pueden adivinar es tu situación. Esta instrucción tiene las cinco cosas que ayudan:</p><dl class="parts"><div><dt>«El listado de órdenes demora 8 segundos desde que pasamos las 200 mil.</dt><dd><b>Qué pasa,</b> con un número y desde cuándo.</dd></div>
+<div><dt>Lo abren los mecánicos unas 300 veces al día, casi siempre para ver las de hoy.</dt><dd><b>Quién lo usa y cómo.</b> Suele cambiar la solución.</dd></div>
+<div><dt>Es PostgreSQL 17 en un servidor propio; el código está en backend/ordenes.</dt><dd><b>Dónde mirar.</b> Ahorra preguntas.</dd></div>
+<div><dt>No cambies la respuesta de la API: la usa también la app móvil.</dt><dd><b>Qué no se toca.</b> Lo más olvidado y lo que más protege.</dd></div>
+<div><dt>Estará listo si responde en menos de medio segundo con los datos reales.»</dt><dd><b>Cómo sabremos que está listo.</b> Permite comprobarlo sin discutir.</dd></div></dl><h3 style="margin-top:44px">La misma idea, dicha mejor</h3><div class="pair"><blockquote><b>Débil</b>«Arregla la seguridad.»</blockquote><blockquote><b>Mejor</b>«Audita el backend antes de abrirlo a clientes. Prioriza lo que permita ver datos ajenos o entrar sin permiso, y explica cada hallazgo con un ejemplo. Todavía no corrijas nada.»</blockquote></div>
+<div class="pair"><blockquote><b>Débil</b>«Haz que se vea más moderno.»</blockquote><blockquote><b>Mejor</b>«Audita el design_system sin cambiar los colores ni el logo. Me molesta que las tablas se sientan apretadas y que cada pantalla use un botón distinto. Las propuestas de estilo ponlas aparte, para aprobarlas yo.»</blockquote></div>
+<div class="pair"><blockquote><b>Débil</b>«Documenta todo.»</blockquote><blockquote><b>Mejor</b>«Documenta este repo para una desarrolladora que entra el lunes. Que pueda levantarlo sola y entender cómo una orden pasa de recibida a entregada. Lo que no puedas comprobar en el código, márcalo.»</blockquote></div></section>
+<style>
+#biblioteca .f{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.f button{border:2px solid var(--ink);background:none;color:var(--ink);padding:9px 16px 7px;cursor:pointer;border-radius:22px}.f button[aria-pressed=true]{background:var(--ink);color:var(--sea)}
+#lista{columns:2;column-gap:24px;margin-top:24px}#lista article{break-inside:avoid;background:var(--land);padding:22px 24px 18px;margin-bottom:24px}#lista article[hidden]{display:none}
+#lista h3+p{margin-top:2px;color:var(--cont);font-weight:600;font-size:15px}#lista blockquote{margin-top:12px}#lista .r{font-size:15px;color:var(--dim);margin-top:12px}
+.c{margin-top:14px;border:0;background:var(--ink);color:var(--inv);padding:9px 18px 7px;cursor:pointer;min-width:108px}
+@media(max-width:860px){#lista{columns:1}}
+</style>
+<section id="biblioteca" class="blue"><h2>Instrucciones para copiar</h2>
+<p>Los casos son inventados. Copia el que más se parezca y cambia <mark>lo subrayado</mark> por lo tuyo. <span id="cuantas" role="status"></span></p>
+<div class="f" role="group" aria-label="Filtrar por skill"></div><div id="lista"></div><p id="aviso" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p></section>
+<section id="durante"><h2>Mientras trabaja</h2>
+<p>Las respuestas cortas funcionan. Los planes numeran cada tarea (<code>DB-03</code>, <code>BE-01</code>, <code>DSP-02</code>, <code>UI-04</code>) para que puedas nombrarla.</p>
+<table class="stack"><thead><tr><th>Dices</th><th>Qué pasa</th></tr></thead><tbody>
+<tr><td>«Ejecuta DB-03»</td><td>Hace solo esa tarea, la comprueba y se detiene.</td></tr>
+<tr><td>«Explícame BE-02 como si no supiera de seguridad»</td><td>Recibes el riesgo en simple antes de decidir.</td></tr>
+<tr><td>«La opción 2, pero con la tipografía de la 1»</td><td>Combina. No tienes que aceptar una propuesta entera.</td></tr>
+<tr><td>«Avanza sin pausas hasta tener el primer recorrido»</td><td>Elige las opciones recomendadas y anota cuáles tomó. Borrar datos, comprar o tocar producción siempre espera tu sí.</td></tr>
+<tr><td>«¿Qué quedó sin verificar?»</td><td>Lista lo marcado <code>[~]</code>, con el comando para comprobarlo.</td></tr>
+<tr><td>«Eso no va ahora, anótalo»</td><td>Pasa a pendientes y sigue con lo que estaba.</td></tr>
+<tr><td>«Cambié de idea: ahora los clientes sí tendrán cuenta»</td><td>Revisa qué decisiones arrastra, ajusta el plan y registra la nueva.</td></tr>
+</tbody></table></section>
+<section id="archivos" style="padding-top:0"><h2>Dónde queda todo</h2>
+<p>Los archivos viven en tu proyecto. Puedes leerlos, corregirlos y guardarlos en git como cualquier otro.</p>
+<table class="stack"><thead><tr><th>Quieres saber</th><th>Abre</th><th>Lo mantiene</th></tr></thead><tbody>
+<tr><td>Qué acordamos construir</td><td><code>docs/BRIEF.md</code></td><td><code>forja</code></td></tr>
+<tr><td>En qué fase vamos</td><td><code>audit/forja/ACTIVE_PLAN.md</code></td><td><code>forja</code></td></tr>
+<tr><td>Qué se hizo último y qué sigue</td><td><code>memory/STATE.md</code></td><td><code>forja-docs</code></td></tr>
+<tr><td>Qué quedó pendiente</td><td><code>memory/BACKLOG.md</code></td><td><code>forja-docs</code></td></tr>
+<tr><td>Por qué se eligió algo</td><td><code>docs/DECISIONS.md</code></td><td>Todas</td></tr>
+<tr><td>Cómo funciona un recorrido</td><td><code>docs/flujos/</code></td><td><code>forja-backend</code>, <code>forja-docs</code></td></tr>
+<tr><td>Cómo están armadas las tablas</td><td><code>docs/db/esquema.dbml</code></td><td><code>forja-db</code></td></tr>
+<tr><td>Los planes de cada capa</td><td><code>audit/db/</code>, <code>audit/backend/</code>, <code>audit/ui/</code></td><td>Cada forja</td></tr>
+<tr><td>Todo, en versión visual</td><td><code>docs/sitio/index.html</code></td><td><code>forja-docs</code>, si pides el sitio</td></tr>
+</tbody></table></section>
+<section id="problemas" class="blue"><h2>Si algo falla</h2>
+<div class="two">
+<div><h3>No se activó la skill</h3><p>Nómbrala: «usa forja-ui-ux para esto». Si aun así no la encuentra, revisa que esté instalada y activada.</p></div>
+<div><h3>Parece haber olvidado algo</h3><p>Pide «lee memory/STATE.md y el plan activo antes de seguir». Si el chat ya es largo, continúa en uno nuevo.</p></div>
+<div><h3>Dice que está listo y no lo está</h3><p>Pregunta «¿cómo lo comprobaste?». Solo lo comprobado debería llevar <code>[x]</code>.</p></div>
+<div data-v="n"><h3>Demasiadas preguntas para algo chico</h3><p>Di «versión mínima: elige tú lo que falte y anota qué supusiste».</p></div>
+<div data-v="n"><h3>No te gusta lo que propone</h3><p>Di qué te molesta y un ejemplo de lo contrario. «Muy frío, quiero algo más cercano a esta web» sirve más que «no me convence».</p></div>
+<div data-v="n"><h3>El proyecto empezó a crecer</h3><p>Vuelve al acuerdo: «¿esto está en docs/BRIEF.md? Si no, anótalo como pendiente».</p></div>
+<div data-v="e"><h3>Entendió mal el código</h3><p>Corrígelo con el archivo: «eso ya no se usa, mira backend/ordenes/nuevo.py». Pide que lo registre como hallazgo.</p></div>
+<div data-v="e"><h3>Cambió algo que no pediste</h3><p>Pide «deja solo DB-03 y revierte lo demás». Para la próxima, di qué carpetas no se tocan.</p></div>
+<div data-v="e"><h3>La documentación quedó atrás</h3><p>Pide «revisa qué falta documentar y haz un checkpoint». Compara los cambios del código con los documentos.</p></div>
+</div>
+<div class="two"><div><h3>Qué cuidar</h3><p>Nunca pegues claves ni contraseñas en el chat. <span data-v="n">Usa datos inventados mientras construyes.</span><span data-v="e">Trabaja en una rama de git y con una copia de la base, no con la real.</span> Si hay dinero, salud o muchos datos personales, pide además una revisión de seguridad independiente.</p></div>
+<div><h3>Qué falta probar</h3><p>Las piezas se probaron por separado. Todavía no hay un proyecto real llevado por <code>forja</code> de principio a fin, ni se ha probado el aviso automático dentro de Claude Code. Conviene estrenarla con algo pequeño.</p></div></div>
+</section>
+<script>{
+const L=[
+["n","forja","Partir una app desde cero","Quiero partir un proyecto desde cero con forja.\nEs {una app para que un taller de bicicletas ordene sus reparaciones, que hoy anota en papel}.\nLa usarán {el dueño y tres mecánicos, casi siempre desde el celular}.\nDebe poder: {recibir una bici, enviar el presupuesto y avisar cuando esté lista}.\nQueda fuera por ahora: {pagos en línea}.\nPrefiero {TypeScript}; en lo demás recomiéndame tú.","Preguntas de una sola vez, el acuerdo y un plan por fases."],
+["n","forja","Hacer algo chico, sin ceremonia","Con forja, en versión mínima: {una herramienta personal para registrar mis lecturas y ver cuántas llevo en el año}. La uso solo yo. Salta las fases que no aporten y dime cuáles saltaste. Quiero verlo funcionando hoy.","El camino corto, casi directo al primer recorrido."],
+["e","forja","Ordenar un repo que ya existe","Adopta este repo con forja. Funciona y lo usan {unas 40 personas}, pero {nadie se atreve a tocar el módulo de facturación}. Primero entiéndelo y documéntalo, sin cambiar código. Después propón qué auditar, partiendo por lo que pueda hacer daño.","Una foto del sistema y un solo plan priorizado."],
+["b","forja","Retomar otro día","Sigamos con el proyecto. Dime en qué fase vamos, qué está bloqueado y qué harías ahora.","Un resumen de cinco líneas y el siguiente paso."],
+["e","forja","Agregar algo de punta a punta","Con forja, agrega {cupones de descuento}. {La administradora los crea con fecha de vencimiento y el cliente los escribe al aprobar el presupuesto}. Un cupón {vencido o ya usado} debe rechazarse con un mensaje claro. Muéstrame el flujo antes de construir.","El contrato primero; luego datos, backend y pantalla."],
+["n","forja","Agregar el siguiente recorrido","El primer recorrido quedó bien. Sigue con {enviar el presupuesto al cliente}, de punta a punta. Parte por el flujo en docs/flujos/ y avísame si {lo que aprendimos en el primero} obliga a cambiar algo del modelo.","Otro flujo completo, sin rehacer lo anterior."],
+["n","forja","Preparar la salida","Los {tres} recorridos funcionan. Antes de que lo use {el taller}, revisa seguridad, respaldos, accesibilidad y que el README sirva en un computador limpio. Dime qué impide salir y qué puede esperar. No publiques nada.","Lista corta de lo que falta, por gravedad."],
+["e","forja","Sumar las forjas a algo a medio hacer","Este proyecto va por la mitad y no partió con forja. Funciona {el ingreso y el listado}; falta {todo el pago}. Reconstruye el acuerdo y el plan desde el código, muéstrame qué entendiste y sigamos desde ahí.","Acuerdo y plan reconstruidos, para corregir."],
+["e","forja","Juntar varias auditorías","Tenemos planes en audit/db, audit/backend y audit/ui. Únelos en un solo orden: primero {lo que pueda perder datos o dejar entrar a alguien}, después {lo que frena a los usuarios}. Agrupa lo que toca los mismos archivos y dime cuáles se contradicen.","Un plan priorizado con ítems FJ."],
+["n","forja-db","Elegir motor y modelo","Usa forja-db para diseñar la base de {un sistema de reservas de canchas}. Habrá {5 recintos, unas 600 reservas al día y tarifas distintas por horario}. Lo más consultado será {la disponibilidad de la semana}. Dos personas nunca deben poder reservar la misma hora. Compárame dos motores y recomienda uno.","Motor, modelo y reglas que la base garantiza."],
+["e","forja-db","Arreglar una consulta lenta","{El listado de órdenes} demora {8 segundos} desde que pasamos {las 200 mil filas}. Es {PostgreSQL 17} y la consulta está en {backend/ordenes/repositorio.py}. Revisa el plan de ejecución antes de proponer un índice y dime cuánto encarece las escrituras.","La causa con evidencia y el arreglo más simple."],
+["n","forja-db","Guardar datos de sensores","Necesito guardar telemetría: {120 equipos envían 8 mediciones cada 5 segundos}. Quiero {el detalle por 90 días y promedios por hora durante 3 años}. Se consultará {por equipo y rango de fechas, en gráficos}. Calcula cuánto va a pesar antes de proponer el diseño.","Volumen estimado, particiones, retención y resúmenes."],
+["e","forja-db","Auditar una base en uso","Audita nuestra base {SQL Server 2022} con forja-db, en solo lectura. Nos preocupan {los bloqueos de las mañanas y no saber si los respaldos sirven}. Entrégame el plan ordenado por riesgo y no cambies nada.","Un plan con tareas DB-01, DB-02…, y evidencia."],
+["e","forja-db","Cambiar una tabla con datos","Quiero {separar el nombre completo en nombre y apellido} en una tabla con {2 millones de filas}, sin detener la app. Dame la migración por etapas, cómo volver atrás en cada una y qué revisar antes de borrar la columna antigua.","Pasos compatibles con el código que ya corre."],
+["n","forja-backend","Crear una API","Crea con forja-backend una API en {FastAPI} para {gestionar órdenes de reparación}. La consumirán {una web y una app móvil}. Muéstrame arquitectura, acceso y contratos antes de escribir código. Incluye pruebas de lo que debe fallar.","Un diseño para aprobar y después el código."],
+["e","forja-backend","Agregar login y permisos","Agrega acceso a esta API de {Express}. Entran {unas 15 personas con cuenta de Google de la empresa}. Roles: {administración ve todo; mecánicos, solo sus órdenes}. Prueba que un mecánico no pueda abrir la orden de otro cambiando el número en la dirección.","Sesión, roles y permiso por cada objeto."],
+["e","forja-backend","Revisar la seguridad","Audita este backend con forja-backend antes de {abrirlo a clientes}. Prioriza lo que permita {ver datos ajenos, entrar sin permiso o botar el servicio}. Explica cada hallazgo con un ejemplo de lo que podría pasar. Todavía no corrijas nada.","Un plan con tareas BE-01, BE-02…"],
+["e","forja-backend","Sacar trabajo a segundo plano","{Generar el informe mensual} demora {40 segundos} y la página se queda pegada. Muévelo a segundo plano. La persona debe ver {el avance y recibir el archivo al terminar}. Si falla a la mitad, que se pueda reintentar sin duplicarlo. No agregues piezas nuevas si con lo que tenemos basta.","Cola, reintentos seguros y estado visible."],
+["b","forja-backend","Responder preguntas sobre documentos","Quiero preguntar en lenguaje natural sobre {300 manuales en PDF}. Cada respuesta debe {citar el documento y la página}, y decir que no sabe cuando no esté ahí. {Cada cliente solo puede consultar sus manuales}. Incluye cómo medir si responde bien.","Un RAG con permisos, citas y evaluación."],
+["n","forja-backend","Decidir quién entra y con qué","En este proyecto entran {el dueño y tres mecánicos}; {los clientes solo abren un enlace}. Recomiéndame cómo resolver el acceso, qué puede hacer cada uno y qué pasa si {un mecánico pierde el celular}. Explícalo sin tecnicismos antes de construir.","Una decisión de acceso que entiendes y queda registrada."],
+["e","forja-backend","Encontrar una falla que va y viene","{El envío de correos} falla {unas dos veces al día}, sin patrón claro. Los registros están en {logs/worker.log}, desde {el 3 de diciembre}. Busca la causa antes de cambiar nada y dime qué evidencia la respalda. Si no alcanza, dime qué registro agregar.","Causa con evidencia, o qué falta para hallarla."],
+["n","forja-ui-ux","Crear un sistema de diseño","Crea el sistema de diseño de {una app para clínicas veterinarias} con forja-ui-ux. Tema {claro y oscuro, según el sistema}. Debe sentirse {cercano y ordenado, no infantil}. Te adjunto {tres capturas que me gustan} y una de lo que quiero evitar. Muéstrame tres direcciones antes de construir.","Direcciones para elegir y luego tokens y componentes."],
+["e","forja-ui-ux","Pulir lo que ya existe","Audita nuestro design_system con forja-ui-ux. Mantén {colores, logo y tipografía}. Busca {botones duplicados, espacios inconsistentes y estados que falten}. Las ideas de estilo van aparte, para aprobarlas yo.","Un plan con tareas DSP-01, DSP-02…"],
+["e","forja-ui-ux","Mover pantallas antiguas al sistema","Migra las pantallas de {src/paginas/admin} al design_system, una por vez, partiendo por {la más usada}. No toques la lógica ni las llamadas a la API. Si falta un componente, créalo en el sistema y no en la pantalla.","Un plan de pantallas UI-01, UI-02…"],
+["e","forja-ui-ux","Mejorar un formulario","Revisa la usabilidad de {el formulario de nueva orden}. Lo llenan {mecánicos en el celular, de pie y con apuro}, y {muchos lo dejan a la mitad}. Dime qué sacarías, qué reordenarías y cómo deben verse los errores.","Problemas por gravedad, con su arreglo."],
+["b","forja-ui-ux","Elegir una tipografía","Ayúdame a elegir tipografía para {un panel con muchas tablas y cifras}. Hoy usamos {la fuente por defecto} y se ve {apretado}. Muéstrame tres opciones con datos nuestros, no con texto de relleno. Las cifras deben alinearse en columnas.","Opciones comparables y una escala completa."],
+["b","forja-ui-ux","Elegir un componente del catálogo","Necesito {avisos que se apilen al guardar varias cosas seguidas}. Muéstrame la opción de shadcn y dos alternativas del catálogo. Dime qué dependencia agrega cada una y adapta la elegida a nuestros colores y espacios.","Dos o tres opciones y una integrada al sistema."],
+["b","forja-ui-ux","Animar con sentido","Quiero que {la foto de la lista se transforme en la del detalle al abrir una bici}. Usa lo más liviano que funcione, respeta a quien pide menos movimiento y mide si tironea en {un celular de gama media}.","CSS primero, y una librería solo si hace falta."],
+["b","forja-ui-ux","Agregar gráficos","Agrega a {la portada del panel} un gráfico de {órdenes por semana, separadas por estado}. Quien lo mira quiere saber {si nos estamos atrasando}. Usa {Highcharts} y nuestros colores, en ambos temas, con vista de tabla.","Un gráfico que responde esa pregunta."],
+["e","forja-ui-ux","Sacar un sistema de lo que ya hay","No tenemos sistema de diseño, pero sí {unas 30 pantallas}. Extrae uno desde lo que ya funciona: colores, tipografía, botones, campos y tablas que se repiten. Conserva la apariencia actual y muéstrame dónde hay versiones que compiten.","Un sistema con tu estilo, no uno nuevo."],
+["e","forja-docs","Documentar un repo existente","Documenta este repo con forja-docs para {una desarrolladora que entra el lunes}. Que pueda levantarlo sola y entender {cómo una orden pasa de recibida a entregada}. Lo que no puedas comprobar en el código, márcalo.","README, arquitectura, flujos y memoria."],
+["b","forja-docs","Cerrar el día","Haz un checkpoint. Revisa además si algún cambio de hoy quedó sin documentar.","Estado, hallazgos, pendientes y próximo paso al día."],
+["b","forja-docs","Ponerse al día","¿En qué quedamos? Dame lo último que se hizo, lo pendiente crítico y qué harías ahora.","Diez líneas o menos."],
+["b","forja-docs","Crear un sitio para el equipo","Genera el sitio de documentación con nuestro sistema de diseño. Lo leerán {personas que no programan}. Muestra la base por partes ({clientes, órdenes, inventario}), los flujos principales y lo pendiente.","Una página HTML que se regenera desde los documentos."],
+["b","forja-docs","Que siempre quede documentado","Agrega la regla de documentar al {CLAUDE.md} de este repo. Explícame también el aviso automático: qué ejecuta, cuándo y cómo se quita. No lo instales hasta que te diga.","La regla queda puesta; el aviso, a tu decisión."],
+["n","forja-docs","Partir con el repo ordenado","Prepara este repo nuevo con forja-docs: README, CLAUDE.md, decisiones y memoria. El proyecto es {una app de reservas de canchas en TypeScript}. No llenes archivos con títulos vacíos: crea solo lo que ya tenga contenido.","La base documentada desde el primer día."],
+["e","forja-docs","Revisar documentación vieja","La documentación de este repo es de {hace un año}. Compárala con el código: qué es falso, qué falta y qué sobra. Prueba los comandos del README. Corrige lo comprobable y pregúntame lo demás.","Documentos que vuelven a ser ciertos."]
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),$=s=>document.querySelector(s);
+$("#lista").innerHTML=L.map(([v,f,t,p,r])=>`<article data-f="${f}" data-k="${v}"><h3>${t}</h3><p>${f}</p><blockquote>${esc(p).replace(/{/g,"<mark>").replace(/}/g,"</mark>")}</blockquote><p class="r">Recibes: ${/^[A-ZÁ]{2}/.test(r)?r:r[0].toLowerCase()+r.slice(1)}</p><button class="c" type="button" aria-label="Copiar: ${t}">Copiar</button></article>`).join("");
+$(".f").innerHTML=["Todas","forja","forja-db","forja-backend","forja-ui-ux","forja-docs"].map((f,i)=>`<button type="button" aria-pressed="${!i}">${f}</button>`).join("");
+const R=document.documentElement;let F="Todas";
+const filtra=()=>{let n=0;for(const a of $("#lista").children){a.hidden=!["b",R.dataset.p].includes(a.dataset.k)||(F!=="Todas"&&a.dataset.f!==F);n+=!a.hidden}$("#cuantas").textContent=n+" instrucciones"};
+$(".f").onclick=e=>{const b=e.target.closest("button");if(!b)return;F=b.textContent;for(const x of $(".f").children)x.setAttribute("aria-pressed",x===b);filtra()};
+const parte=()=>{const h=location.hash.slice(1),v=/(^|-)(e|existente)$/.test(h)?"e":/(^|-)(n|nuevo)$/.test(h)?"n":R.dataset.p,cambia=v!==R.dataset.p;R.dataset.p=v;try{localStorage.setItem("forjas-parte",v)}catch{}for(const a of document.querySelectorAll(".sw a"))a.setAttribute("aria-current",a.dataset.to===v);filtra();if(cambia)document.getElementById(h)?.scrollIntoView()};
+addEventListener("hashchange",parte);parte();
+addEventListener("claude:export",e=>e.detail.setRows("#lista",L.map(([v,f,t,p,r])=>({"Para":{n:"Proyecto nuevo",e:"Proyecto ya creado",b:"Ambos"}[v],"Skill":f,"Caso":t,"Instrucción":p.replace(/[{}]/g,""),"Recibes":r}))));
+$("#lista").onclick=async e=>{const b=e.target.closest(".c");if(!b)return;const q=b.parentNode.querySelector("blockquote");let m="Copiado";try{await navigator.clipboard.writeText(q.textContent)}catch{getSelection().selectAllChildren(q);m="Texto seleccionado"}b.textContent=m;$("#aviso").textContent=m;setTimeout(()=>b.textContent="Copiar",1800)};
+}</script>
+</body></html>

@@ -1,0 +1,94 @@
+/* Recetas de movimiento con CSS nativo. Copia solo las que uses, junto con motion.css.
+   Parte de lo visible: si el navegador no admite algo, o la persona pidió menos movimiento, el contenido está ahí. */
+
+/* 1. Aparecer al entrar en pantalla. Ligado al scroll, sin JavaScript.
+      Úsalo en 1 o 2 bloques por página, nunca en todos. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .aparece {
+      animation: aparece linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes aparece {
+  from { opacity: 0; translate: 0 var(--enter-distance, 8px); }
+}
+
+/* 2. Avance de lectura. Decorativo: agrégale aria-hidden="true". */
+.avance { position: fixed; inset: 0 0 auto; height: 3px; background: currentColor; transform-origin: 0 50%; scale: 0 1; }
+@supports (animation-timeline: scroll()) {
+  .avance { animation: avance linear both; animation-timeline: scroll(root); }
+}
+@keyframes avance { to { scale: 1 1; } }
+
+/* 3. Entrada y salida de <dialog> y [popover], incluida la salida, que antes exigía una librería. */
+.capa {
+  opacity: 0;
+  translate: 0 var(--enter-distance, 8px);
+  transition: opacity var(--duration-fast, 150ms), translate var(--duration-fast, 150ms),
+    display var(--duration-fast, 150ms) allow-discrete, overlay var(--duration-fast, 150ms) allow-discrete;
+}
+.capa:is([open], :popover-open) {
+  opacity: 1;
+  translate: 0 0;
+  transition-duration: var(--duration-normal, 250ms);
+  transition-timing-function: var(--ease-smooth, ease-out);
+}
+@starting-style {
+  .capa:is([open], :popover-open) { opacity: 0; translate: 0 var(--enter-distance, 8px); }
+}
+
+/* 4. Desplegar hasta el alto del contenido.
+      <div class="despliega" data-abierto="false"><div inert>…</div></div>: quita inert al abrir. */
+.despliega { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-normal, 250ms) var(--ease-smooth, ease-out); }
+.despliega[data-abierto="true"] { grid-template-rows: 1fr; }
+.despliega > * { overflow: hidden; min-height: 0; }
+
+/* 5. Trazo que se dibuja. En el <path>: pathLength="1", fill="none" y stroke. */
+@media (prefers-reduced-motion: no-preference) {
+  .dibuja { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibuja 900ms var(--ease-smooth, ease-out) forwards; }
+}
+@keyframes dibuja { to { stroke-dashoffset: 0; } }
+
+/* 6. Sombra al pasar el cursor sin repintarla en cada cuadro. */
+.eleva { position: relative; }
+.eleva::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18); opacity: 0; transition: opacity var(--duration-fast, 150ms);
+}
+.eleva:hover::after, .eleva:focus-visible::after { opacity: 1; }
+
+/* 7. Cinta continua. Requiere un botón de pausa visible (WCAG 2.2.2): <div class="cinta" data-pausa="false">.
+      Duplica el contenido y oculta la copia con aria-hidden="true" e inert. */
+.cinta { overflow: hidden; }
+.cinta > .pista { display: flex; width: max-content; }
+@media (prefers-reduced-motion: no-preference) {
+  .cinta > .pista { animation: cinta 40s linear infinite; }
+  .cinta[data-pausa="true"] > .pista, .cinta:hover > .pista, .cinta:focus-within > .pista { animation-play-state: paused; }
+}
+@keyframes cinta { to { translate: -50% 0; } }
+
+/* 8. Transiciones entre vistas (View Transitions). Clases para <ViewTransition> de React. */
+::view-transition-old(.cambia) { animation: var(--duration-fast, 150ms) ease-in both cambia reverse; }
+::view-transition-new(.cambia) { animation: var(--duration-normal, 250ms) ease-out both cambia; }
+::view-transition-group(.viaja) { animation-duration: var(--duration-slow, 400ms); }
+@keyframes cambia { from { opacity: 0; } }
+/* Reducido: nada viaja por la pantalla; el fundido breve se conserva para notar el cambio. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-duration: 0s !important; }
+}
+
+/* 9. Escena fija que avanza con el scroll, sin fijar nada con JavaScript y sin saltos de contenido.
+      <section class="recorrido"><div class="ventana"><div class="tira">…</div></div></section>
+      El alto del recorrido decide cuánto scroll dura. Sin soporte o en reducido, la tira se desplaza a mano. */
+.recorrido .ventana { overflow-x: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .recorrido { height: 300vh; view-timeline: --recorrido block; }
+    .recorrido .ventana { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .recorrido .tira { width: max-content; animation: recorre linear both; animation-timeline: --recorrido; animation-range: contain; }
+  }
+}
+@keyframes recorre { to { translate: calc(-100% + 100vw); } }

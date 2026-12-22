@@ -1,0 +1,27 @@
+/* Tokens de movimiento: única fuente de duraciones y curvas del sistema.
+   Si el proyecto ya tiene tokens equivalentes, conserva sus nombres. */
+:root {
+  --duration-instant: 100ms; /* presionar, hover de entrada */
+  --duration-fast: 150ms;    /* salidas, cambio de icono, tooltip */
+  --duration-normal: 250ms;  /* entradas: menú, modal, pestañas */
+  --duration-slow: 400ms;    /* drawer, panel grande */
+  --stagger: 40ms;
+
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);    /* respuesta a un gesto */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1); /* entradas y cambios de tamaño */
+
+  --press-scale: 0.98;
+  --enter-distance: 8px;
+  --swap-blur: 2px;
+}
+
+/* Se neutraliza lo espacial. Opacidad y color siguen, para que el cambio
+   de estado se entienda. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+    --enter-distance: 0px;
+    --swap-blur: 0px;
+    --stagger: 0ms;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "nacho-huala",
+  "description": "Skills en español para proyectos web",
+  "owner": { "name": "Nacho Huala", "url": "https://github.com/nacho-huala" },
+  "plugins": [
+    {
+      "name": "forjas",
+      "source": "./",
+      "description": "Dirige, diseña, construye, audita y documenta proyectos web: forja, forja-docs, forja-db, forja-backend y forja-ui-ux."
+    }
+  ]
+}

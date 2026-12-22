@@ -1,0 +1,67 @@
+# Forjas
+
+Cinco skills en español para que Claude diseñe, construya, audite y documente proyectos web. Tú describes el problema; cada skill sabe qué preguntar, qué revisar y qué dejar escrito.
+
+| Skill | Sabe de |
+|---|---|
+| [`forja`](skills/forja/SKILL.md) | Dirigir el proyecto completo: decide el orden y llama a las demás |
+| [`forja-docs`](skills/forja-docs/SKILL.md) | README, memoria, decisiones, flujos y un sitio HTML para personas |
+| [`forja-db`](skills/forja-db/SKILL.md) | Motor, modelo, índices, migraciones y telemetría en nueve motores |
+| [`forja-backend`](skills/forja-backend/SKILL.md) | APIs en Python o JavaScript: acceso, permisos, colas, RAG |
+| [`forja-ui-ux`](skills/forja-ui-ux/SKILL.md) | Sistemas de diseño, tipografía, usabilidad, animación y gráficos |
+
+## Instalar
+
+**Claude Code.** Dentro de una sesión:
+
+```text
+/plugin marketplace add nacho-huala/forjas
+/plugin install forjas@nacho-huala
+```
+
+**App de Claude.** Descarga los cinco archivos de [`descargas/`](descargas) y agrégalos como skills, si tu cuenta u organización lo permite.
+
+**A mano.** Copia las carpetas de `skills/` a `~/.claude/skills/`, o a `.claude/skills/` de un proyecto.
+
+Instala las cinco: se apoyan entre sí. Los scripts usan Python 3.9 o superior; solo `revisar_movimiento.py` necesita además Playwright.
+
+## Usar
+
+No hay comandos que aprender. Dos formas de partir:
+
+- **Proyecto nuevo:** «Quiero partir un proyecto desde cero con forja. Es una app para…»
+- **Proyecto ya creado:** «Adopta este repo con forja. Primero entiéndelo y documéntalo, sin cambiar código.»
+
+Para un trabajo de una sola capa, llama directo a esa skill: «usa forja-db, este listado demora 8 segundos».
+
+El avance queda escrito en tu proyecto (`docs/`, `memory/`, `audit/`). En un chat nuevo basta con decir «sigamos con el proyecto».
+
+La guía completa, con el recorrido de cada caso e instrucciones para copiar, está en [`docs/index.html`](docs/index.html). GitHub muestra su código: descárgala y ábrela en el navegador.
+
+## Qué esperar
+
+- Se detienen antes de lo que cuesta deshacer: motor y modelo, acceso, dirección visual, producción.
+- Las auditorías son de solo lectura y entregan tareas numeradas (`DB-01`, `BE-01`, `DSP-01`, `UI-01`).
+- `[x]` significa comprobado. Lo que no se pudo probar queda `[~]`.
+- Gráficos solo con Highcharts o EvilCharts. Highcharts pide licencia para uso comercial.
+
+**Estado:** las piezas se probaron por separado. Todavía no hay un proyecto real dirigido por `forja` de principio a fin, ni se ha probado el aviso automático de `forja-docs` dentro de Claude Code. Ninguna auditoría reemplaza una revisión de seguridad independiente.
+
+## Mantener
+
+Edita en `skills/` y vuelve a crear los paquetes:
+
+```bash
+python3 herramientas/empaquetar.py
+claude plugin validate .
+```
+
+## Créditos
+
+Escritas desde cero, con ideas de estos proyectos: [impeccable](https://github.com/pbakaus/impeccable), [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill), [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance), [web-animation-skills](https://github.com/iart-ai/web-animation-skills), [typography-skills](https://github.com/jpoindexter/typography-skills), [awesome-ux-skills](https://github.com/tommyjepsen/awesome-ux-skills), [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [diagram-design](https://github.com/cathrynlavery/diagram-design), [pg-aiguide](https://github.com/timescale/pg-aiguide), [supabase/agent-skills](https://github.com/supabase/agent-skills), [skill-dba](https://github.com/u1pns/skill-dba), [ReinvyLibrary](https://github.com/Reinvy/ReinvyLibrary), [fastapi-best-practices](https://github.com/zhanymkanov/fastapi-best-practices), [django-best-practices](https://github.com/Suraj1089/django-best-practices) y [agent-nestjs-skills](https://github.com/Kadajett/agent-nestjs-skills).
+
+Las librerías que recomiendan (shadcn/ui, Arc, beUI, affectUI, BoardUI, Astryx, transitions.dev y otras) no vienen incluidas y tienen su propia licencia.
+
+## Licencia
+
+Por definir. Mientras no haya un archivo `LICENSE`, el autor conserva todos los derechos.
