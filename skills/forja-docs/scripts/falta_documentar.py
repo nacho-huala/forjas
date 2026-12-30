@@ -23,6 +23,7 @@ GENERADO = re.compile(r"^docs/sitio/|(^|/)(node_modules|dist|build|\.next)/|\.lo
 REGLAS = [
     (r"(^|/)(migrations|alembic/versions|drizzle)/.+\.(py|sql|ts|js)$|(^|/)schema\.prisma$", r"^docs/db/", "Cambió el esquema de la base: regenera `docs/db/esquema.dbml` y revisa los grupos", "forja-db"),
     (r"(^|/)(docker-compose|compose)[^/]*\.ya?ml$|(^|/)Dockerfile", r"^(README|CLAUDE|AGENTS)\.md$|^docs/ARCHITECTURE\.md$", "Cambió cómo se levanta el proyecto: comprueba README y `docs/ARCHITECTURE.md`", "forja-docs"),
+    (r"(^|/)(vercel\.json|fly\.toml|render\.yaml|railway\.(json|toml)|wrangler\.(toml|jsonc?)|Caddyfile|litestream\.yml)$|^\.github/workflows/[^/]*deploy", r"^docs/DESPLIEGUE\.md$", "Cambió el despliegue: actualiza `docs/DESPLIEGUE.md`", "forja-deploy"),
     (r"(^|/)\.env\.(example|sample|template)$", r"^README\.md$|^docs/", "Cambiaron las variables de entorno: actualiza la tabla de configuración", "forja-docs"),
     (r"(^|/)(design_system|design-system)/(tokens|theme)|(^|/)(tokens|theme)[\w.-]*\.css$", r"(^|/)(DESIGN|README)\.md$", "Cambiaron los tokens de diseño: actualiza `DESIGN.md` o el README del sistema", "forja-ui-ux"),
     (r"(^|/)(auth|security|permissions?|guards?|policies|seguridad|permisos)[\w-]*(/|\.(py|ts|js)$)", r"^docs/(DECISIONS|ARCHITECTURE)\.md$", "Cambió autenticación o permisos: registra la decisión y revisa el flujo de acceso", "forja-backend"),

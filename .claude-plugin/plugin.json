@@ -1,9 +1,9 @@
 {
   "name": "forjas",
-  "description": "Cinco skills en español para diseñar, construir, auditar y documentar proyectos web: forja (directora), forja-docs, forja-db, forja-backend y forja-ui-ux.",
+  "description": "Seis skills en español para diseñar, construir, auditar, documentar y desplegar proyectos web: forja (directora), forja-docs, forja-db, forja-backend, forja-ui-ux y forja-deploy.",
   "author": { "name": "Nacho Huala", "url": "https://github.com/nacho-huala" },
   "homepage": "https://github.com/nacho-huala/forjas",
   "repository": "https://github.com/nacho-huala/forjas",
   "license": "MIT",
-  "keywords": ["design-system", "database", "backend", "documentation", "español"]
+  "keywords": ["design-system", "database", "backend", "documentation", "deployment", "español"]
 }

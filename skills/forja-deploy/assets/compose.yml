@@ -1,0 +1,38 @@
+# Un servidor: app, trabajos y HTTPS. Copia, ajusta y quita lo que no uses.
+# Las claves van en .env (chmod 600, fuera de git). Arrancar: docker compose up -d --wait
+services:
+  app:
+    image: ghcr.io/USUARIO/APP:${VERSION:?define VERSION}   # nunca "latest": sin versión no hay vuelta atrás
+    restart: unless-stopped
+    env_file: .env
+    volumes: ["datos:/datos"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/salud', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    mem_limit: 768m
+    logging: { driver: local, options: { max-size: 10m, max-file: "5" } }
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      app: { condition: service_healthy }
+
+  # Con PostgreSQL propio. No publiques el puerto 5432.
+  # base:
+  #   image: postgres:18
+  #   restart: unless-stopped
+  #   env_file: .env.base            # POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
+  #   volumes: ["base:/var/lib/postgresql"]
+  #   healthcheck: { test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"], interval: 10s, retries: 6 }
+
+volumes:
+  datos:
+  caddy:
+  # base:

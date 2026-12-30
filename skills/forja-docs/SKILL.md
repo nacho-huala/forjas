@@ -75,7 +75,7 @@ Si el repo ya usa otra organización (`docs/adr/`, MkDocs, Docusaurus, un `CHANG
 - **Esta skill cierra el trabajo de las demás.** Al terminar cualquier cambio, corre `python3 $S/falta_documentar.py .` y haz el checkpoint. `forja`, la skill que dirige proyectos completos, la usa entre fase y fase.
 - Si existe `docs/BRIEF.md`, parte de ahí: qué es el proyecto, para quién y con qué tecnologías ya está respondido.
 
-- `audit/ui/`, `audit/db/` y `audit/backend/` son de `forja-ui-ux`, `forja-db` y `forja-backend`. Aquí se enlazan y se muestran en el sitio; no se copian a `BACKLOG.md`.
+- `audit/ui/`, `audit/db/`, `audit/backend/` y `audit/deploy/` son de `forja-ui-ux`, `forja-db`, `forja-backend` y `forja-deploy`, que también mantiene `docs/DESPLIEGUE.md`. Aquí se enlazan y se muestran en el sitio; no se copian a `BACKLOG.md`.
 - El sitio usa el sistema de diseño del proyecto. Si no hay uno, sale con una apariencia neutra; ofrecer `forja-ui-ux` tiene sentido si el sitio será visible para clientes.
 - Si `forja-db` ya dejó un diseño, el DBML sale de ahí o de la base, no de memoria.
 

@@ -1,6 +1,6 @@
 ---
 name: forja
-description: Dirige proyectos de software completos coordinando forja-docs, forja-db, forja-backend y forja-ui-ux, una a la vez y dejando todo documentado. Úsala cuando el usuario quiera partir un proyecto o app desde cero, retomar o continuar uno ("sigamos con el proyecto", "¿qué fase toca?"), ordenar o adoptar un repo existente completo, o construir una funcionalidad que cruza base de datos, backend e interfaz; también si dice "usa todas las forjas" o "la skill madre". Para un trabajo de una sola capa, usa directamente la forja de esa capa.
+description: Dirige proyectos de software completos coordinando forja-docs, forja-db, forja-backend, forja-ui-ux y forja-deploy, una a la vez y dejando todo documentado. Úsala cuando el usuario quiera partir un proyecto o app desde cero, retomar o continuar uno ("sigamos con el proyecto", "¿qué fase toca?"), ordenar o adoptar un repo existente ("adopta este repo", "hazme un plan para ordenarlo") con un programa paso a paso, o construir una funcionalidad que cruza base de datos, backend e interfaz; también si dice "usa todas las forjas" o "la skill madre". Para un trabajo de una sola capa, usa directamente la forja de esa capa.
 ---
 
 # Forja
@@ -15,6 +15,7 @@ Responde en el idioma del usuario.
 | `forja-db` | Motor, modelo, índices, migraciones, telemetría |
 | `forja-backend` | API, autenticación, permisos, colas, RAG |
 | `forja-ui-ux` | Sistema de diseño, componentes, UX, tipografía, animación, gráficos |
+| `forja-deploy` | Dónde y cómo desplegar cada capa, cuánto cuesta en CLP y USD, puesta en marcha |
 
 ## Elige el modo
 
@@ -30,13 +31,14 @@ La última fila es la más común. Un botón, una consulta lenta o un README no 
 
 ### Continuar
 1. Lee **solo** `audit/forja/ACTIVE_PLAN.md`, `memory/STATE.md` y la parte Alta de `memory/BACKLOG.md`.
-2. Di en cinco líneas: fase actual, qué quedó hecho, qué bloquea y qué sigue.
-3. Comprueba que lo marcado `[x]` exista de verdad si vas a construir encima.
-4. Sigue con el primer ítem abierto, salvo que pidan otro.
+2. Carga la forja que nombra el paso abierto, y ninguna más.
+3. Di en cinco líneas: fase actual, qué quedó hecho, qué bloquea y qué sigue.
+4. Comprueba que lo marcado `[x]` exista de verdad si vas a construir encima.
+5. Sigue con el primer ítem abierto, salvo que pidan otro. Si no hay plan pero sí documentos o auditorías, reconstrúyelo desde ellos antes de seguir.
 
 ## Cómo diriges
 
-**Una forja a la vez.** Carga la skill de la fase, trabaja con sus reglas y sus pausas, ciérrala, y recién entonces pasa a otra. No cargues las cuatro al inicio: compiten por atención y, cuando la conversación se resume, solo se conserva una parte de cada una y las más antiguas pueden perderse. Las forjas trabajan mejor por turnos.
+**Una forja a la vez.** Carga la skill de la fase, trabaja con sus reglas y sus pausas, ciérrala, y recién entonces pasa a otra. No las cargues todas al inicio: compiten por atención y, cuando la conversación se resume, solo se conserva una parte de cada una y las más antiguas pueden perderse. Las forjas trabajan mejor por turnos.
 
 **El proyecto recuerda, no la conversación.** Todo lo que la siguiente fase necesita queda en el repo: `docs/BRIEF.md`, el plan, las decisiones, `memory/`. La prueba: una conversación nueva que solo diga "sigamos con el proyecto" debe poder continuar.
 
@@ -78,8 +80,8 @@ No hagas commit salvo que lo pidan; sí ofrece uno al cerrar cada ítem.
 | Archivo | Qué es | Plantilla |
 |---|---|---|
 | `docs/BRIEF.md` | Acuerdo inicial. Cambia solo con el usuario | `assets/BRIEF.md` |
-| `audit/forja/ACTIVE_PLAN.md` | Fases e ítems `FJ-xx`, con su estado | `assets/ACTIVE_PLAN.md` |
+| `audit/forja/ACTIVE_PLAN.md` | Fases e ítems `FJ-xx`, con su estado. Es el primer archivo que se crea | `assets/ACTIVE_PLAN.md` en un proyecto nuevo; `assets/PROGRAMA_ADOPCION.md` en uno existente |
 
-El detalle técnico va en los planes de cada forja (`DB-xx`, `BE-xx`, `DSP-xx`, `UI-xx`, `DOC-xx`). Un `FJ-xx` los agrupa y enlaza; no los copia. Si el proyecto tiene sitio de `forja-docs`, este plan aparece en *Pendiente* con su avance.
+El detalle técnico va en los planes de cada forja (`DB-xx`, `BE-xx`, `DSP-xx`, `UI-xx`, `DEP-xx`, `DOC-xx`). Un `FJ-xx` los agrupa y enlaza; no los copia. Si el proyecto tiene sitio de `forja-docs`, este plan aparece en *Pendiente* con su avance.
 
 Estados: `[ ]` pendiente, `[~]` hecho sin verificar, `[x]` comprobado. Los ID no se reutilizan.

@@ -55,7 +55,7 @@ Compartidos en `assets/codigo/`: `limitador.lua`, `esquema.sql` (sesiones, refre
 
 **Las piezas base son punto de partida, no dependencia.** Cópialas al proyecto, intégralas con su estilo y quita lo que no use. Si el proyecto ya resuelve algo bien, consérvalo. `limitador.lua` va en la misma carpeta que `limitador.py` o `limitador.mjs`.
 
-**Otras skills:** el diseño de tablas, índices, particiones y respaldos corresponde a `forja-db`; la interfaz, a `forja-ui-ux`; la documentación, a `forja-docs`. Si no están instaladas, resuelve lo necesario y dilo.
+**Otras skills:** el diseño de tablas, índices, particiones y respaldos corresponde a `forja-db`; la interfaz, a `forja-ui-ux`; la documentación, a `forja-docs`; dónde se despliega y cuánto cuesta, a `forja-deploy`. Si no están instaladas, resuelve lo necesario y dilo.
 
 ## Principios
 

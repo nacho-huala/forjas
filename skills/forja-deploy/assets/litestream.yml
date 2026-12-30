@@ -1,0 +1,10 @@
+# /etc/litestream.yml · copia continua de SQLite a Cloudflare R2, S3 u otro compatible.
+# Las claves van en el entorno: LITESTREAM_ACCESS_KEY_ID y LITESTREAM_SECRET_ACCESS_KEY.
+dbs:
+  - path: /datos/app.db
+    replica:
+      type: s3
+      bucket: mi-app-respaldos
+      path: app.db
+      endpoint: https://ID_DE_CUENTA.r2.cloudflarestorage.com
+      region: auto

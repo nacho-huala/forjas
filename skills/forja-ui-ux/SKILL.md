@@ -1,6 +1,6 @@
 ---
 name: forja-ui-ux
-description: Crea, audita y pule sistemas de diseño para proyectos web (React/Next.js). Úsala siempre que el usuario pida un design system o sistema de diseño, tokens, tema claro/oscuro, tipografía (elegir o combinar fuentes, escala, legibilidad), librería de componentes o identidad visual de una app; cuando quiera auditar, unificar o refinar la UI/UX existente, revisar la usabilidad de una pantalla, formulario o flujo, diseñar interfaces con IA, sumar microinteracciones o motion, o migrar pantallas antiguas al design_system; y ante frases como "se ve genérico", "cada pantalla usa un botón distinto" o IDs tipo DSP-01 y UI-01, aunque no nombre la skill. Usa shadcn/ui como base y Arc, beUI, affectUI, BoardUI, Astryx y transitions.dev como catálogo; animaciones web con CSS, View Transitions, Motion o GSAP; gráficos solo en Highcharts o EvilCharts.
+description: Crea, audita y pule sistemas de diseño para proyectos web (React/Next.js). Úsala siempre que el usuario pida un design system o sistema de diseño, tokens, tema claro/oscuro, tipografía (elegir o combinar fuentes, escala, legibilidad), librería de componentes o identidad visual de una app; cuando quiera auditar, unificar o refinar la UI/UX existente, revisar la usabilidad de una pantalla, formulario o flujo, diseñar interfaces con IA, sumar microinteracciones o motion, elegir qué librerías, skills o MCP usar para la interfaz, o migrar pantallas antiguas al design_system; y ante frases como "se ve genérico", "cada pantalla usa un botón distinto" o IDs tipo DSP-01 y UI-01, aunque no nombre la skill. Usa shadcn/ui como base y Arc, beUI, affectUI, BoardUI, Astryx y transitions.dev como catálogo; animaciones web con CSS, View Transitions, Motion o GSAP; gráficos solo en Highcharts o EvilCharts.
 ---
 
 # Forja UI/UX
@@ -28,6 +28,7 @@ Otras referencias, solo cuando toquen:
 | `references/ux.md` | Al diseñar o revisar una pantalla, formulario o flujo, y en toda auditoría de Pulir |
 | `references/ux-ia.md` | Si el producto tiene chat, generación o agentes de IA |
 | `references/referencias-visuales.md` | Cuando el usuario entrega imágenes, webs o estilos como referencia, y al pedirlos |
+| `references/caja-de-herramientas.md` | Al empezar un sistema, o cuando el usuario pregunta qué librerías, skills o MCP usar. Reduce el catálogo completo a las que este proyecto necesita |
 | `references/librerias.md` | Antes de elegir, instalar o copiar cualquier componente externo. Tiene el catálogo por pieza |
 | `references/animacion.md` | Antes de escribir cualquier animación más allá de un hover, y cuando algo tironea o marea |
 | `references/skills-aliadas.md` | Al preparar el entorno, y antes de usar impeccable, Modern Web Guidance o logo-design |
@@ -58,6 +59,8 @@ Otras referencias, solo cuando toquen:
 **Las librerías estandarizan, no decoran.** Se usan para que botones, formularios, tablas y capas se resuelvan de una sola forma en toda la web. Orden para cada pieza: lo que ya existe en el `design_system` → la base, **shadcn/ui** por defecto → el catálogo, si la pieza merece carácter y el usuario la elige → **Tailwind** con tus tokens, sobre primitivas accesibles. Construir a mano es el último paso, y también termina dentro del sistema.
 
 **Una base, pocos complementos, una fuente por pieza.** Elige una sola librería base y como máximo dos complementarias. Si el toast viene de una, todos los toasts vienen de ahí. Todo lo importado se reescribe con los tokens propios antes de usarse. Mezclar diez librerías con diez radios y diez curvas produce justo lo que esta skill corrige.
+
+**Conocer mucho, usar poco.** El catálogo es amplio para poder elegir bien; al proyecto entra solo lo que una necesidad concreta justifica, con su razón escrita. Lo demás no se instala ni se carga.
 
 **Gráficos: Highcharts o EvilCharts, uno por proyecto.** Es una decisión del usuario. No uses gráficos de otra librería aunque vengan incluidos en la base elegida.
 

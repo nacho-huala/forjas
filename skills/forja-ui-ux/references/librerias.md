@@ -19,6 +19,8 @@ Contenido: Cómo se reparte · Cómo elegir · Catálogo por pieza · Base por d
 
 ## Cómo elegir
 
+Para el conjunto completo del proyecto, empieza por `caja-de-herramientas.md`. Esto es para las piezas.
+
 1. **La base es shadcn/ui**, salvo que el proyecto ya tenga otra o calce una **base alternativa completa** (Astryx, BoardUI). Esas se eligen *en lugar de* shadcn, no encima.
 2. **Haz la tabla de cobertura.** Lista lo que el producto repite y asigna **una** fuente a cada pieza.
 3. **Ofrece el catálogo.** Para las piezas que definen la personalidad del producto, muestra 2 o 3 opciones de librerías distintas, funcionando y con los tokens puestos, y deja elegir. Para las demás, usa la base sin preguntar.

@@ -8,6 +8,7 @@ Si algo de la columna "Entrega" falta, la fase no está cerrada. La siguiente fo
 | `forja-db` | Brief, flujos, volúmenes | Migraciones aplicables, `docs/db/esquema.dbml` y `grupos.dbml`, decisión de motor y modelo, qué garantiza la base (únicos, restricciones) |
 | `forja-backend` | Lo anterior, quién entra y con qué | API en marcha, contrato (OpenAPI o tipos), decisión de autenticación, formato de errores, `.env.example`, cómo levantarla con datos de prueba |
 | `forja-ui-ux` | Brief, flujos, referencias, contrato de la API | Tokens, componentes, `DESIGN.md`, vitrina, cómo se muestran error, carga y vacío |
+| `forja-deploy` | Brief, motor, volumen, piezas que corren, quién lo usa | `docs/DESPLIEGUE.md` con opción elegida, costo en CLP y USD con fecha, cómo salir y volver atrás |
 | `forja-docs` (cierre) | Todo lo anterior | Documentos al día, checkpoint, sitio si existe |
 
 ## Dónde suelen desencajar

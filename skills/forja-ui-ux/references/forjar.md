@@ -38,7 +38,7 @@ Si no quiere logo ahora, sigue con el nombre en la tipografía de títulos y ano
 
 ## 4. Base de componentes
 
-Lee `references/librerias.md`. La base es shadcn/ui salvo una razón escrita; suma hasta dos complementos. Para las 3 a 5 piezas que más definen el producto, muestra opciones del catálogo funcionando y deja que el usuario elija. Presenta la elección en una tabla corta: qué aporta cada una, licencia, y qué descartaste y por qué. El criterio es **cuánto de la web queda estandarizado** con esa base, no cuántos efectos trae. Haz la lista de piezas que el producto repite y marca de dónde sale cada una; lo que ninguna cubra se hace con Tailwind y tus tokens.
+Primero la caja: `references/caja-de-herramientas.md` convierte el brief en un subconjunto de librerías, skills y MCP. Luego `references/librerias.md` para el detalle. La base es shadcn/ui salvo una razón escrita; suma hasta dos complementos. Para las 3 a 5 piezas que más definen el producto, muestra opciones del catálogo funcionando y deja que el usuario elija. Presenta la elección en una tabla corta: qué aporta cada una, licencia, y qué descartaste y por qué. El criterio es **cuánto de la web queda estandarizado** con esa base, no cuántos efectos trae. Haz la lista de piezas que el producto repite y marca de dónde sale cada una; lo que ninguna cubra se hace con Tailwind y tus tokens.
 
 Verifica compatibilidad con la versión de React y con Tailwind del proyecto antes de instalar.
 

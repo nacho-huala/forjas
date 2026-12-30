@@ -1,0 +1,1091 @@
+{
+ "verificado": "2026-12-30",
+ "necesidades": {
+  "base": "Base de componentes",
+  "iconos": "Iconos",
+  "movimiento": "Movimiento de estados",
+  "accesibilidad": "Accesibilidad",
+  "coherencia": "Medir coherencia",
+  "tablas": "Tablas",
+  "tabla-avanzada": "Tabla con filtros, agrupación o árbol",
+  "planilla": "Editar como planilla",
+  "listas-largas": "Miles de filas",
+  "formularios": "Formularios",
+  "validacion": "Validación de formularios",
+  "fechas": "Fechas",
+  "archivos": "Subir archivos",
+  "comandos": "Paleta de comandos",
+  "avisos": "Avisos",
+  "paneles": "Paneles que cambian de tamaño",
+  "carrusel": "Carrusel",
+  "filtros-en-url": "Filtros que se comparten por enlace",
+  "arrastrar": "Arrastrar y ordenar",
+  "editor-texto": "Editor de texto",
+  "diagrama": "Diagramas y nodos",
+  "mapa": "Mapas",
+  "graficos": "Gráficos",
+  "chat-ia": "Chat con IA",
+  "aprobaciones": "Aprobar acciones de un agente",
+  "caracter": "Piezas con personalidad",
+  "numeros": "Números que cambian",
+  "efectos": "Un efecto distintivo",
+  "bloques-landing": "Secciones de landing",
+  "3d": "Escena 3D",
+  "gestos": "Gestos",
+  "transicion-paginas": "Transición entre páginas",
+  "scroll-narrado": "Relato con scroll",
+  "animacion-compleja": "Animación compleja",
+  "idiomas": "Varios idiomas",
+  "correo": "Correos",
+  "pdf": "PDF",
+  "logo": "Logo",
+  "direccion-visual": "Dirección visual",
+  "critica": "Crítica de diseño",
+  "pulir": "Pulir detalles",
+  "web-actual": "Patrones web actuales",
+  "figma": "Leer diseños de Figma",
+  "referencias": "Buscar referencias",
+  "revisar-navegador": "Revisar en navegador",
+  "rendimiento": "Rendimiento",
+  "rendimiento-react": "Rendimiento de React",
+  "docs-al-dia": "Documentación al día",
+  "base-al-dia": "Base al día para el agente",
+  "vitrina": "Vitrina de componentes",
+  "vitrina-conectada": "Vitrina que el agente lee",
+  "tokens-multiplataforma": "Tokens para varias plataformas"
+ },
+ "herramientas": [
+  {
+   "id": "shadcn",
+   "nombre": "shadcn/ui",
+   "tipo": "base",
+   "cubre": [
+    "base",
+    "tablas",
+    "formularios",
+    "fechas",
+    "comandos",
+    "avisos",
+    "paneles",
+    "archivos",
+    "carrusel"
+   ],
+   "instala": "npx shadcn@latest init",
+   "fuente": "https://ui.shadcn.com/docs",
+   "licencia": "MIT",
+   "nota": "Base por defecto. Trae TanStack Table, React Day Picker, cmdk y Sonner según la pieza.",
+   "tailwind": true,
+   "react": 19,
+   "orden": 0,
+   "paquetes": [
+    "shadcn"
+   ],
+   "archivo": "components.json"
+  },
+  {
+   "id": "boardui",
+   "nombre": "BoardUI",
+   "tipo": "base",
+   "cubre": [
+    "base",
+    "tablas",
+    "tabla-avanzada",
+    "formularios",
+    "fechas",
+    "comandos",
+    "archivos",
+    "chat-ia"
+   ],
+   "instala": "npx boardui@latest list",
+   "fuente": "https://www.boardui.com",
+   "licencia": "MIT; Pro de pago",
+   "para": [
+    "dashboard",
+    "ia"
+   ],
+   "tailwind": true,
+   "react": 19,
+   "orden": 1
+  },
+  {
+   "id": "astryx",
+   "nombre": "Astryx (Meta)",
+   "tipo": "base",
+   "cubre": [
+    "base",
+    "tablas",
+    "formularios",
+    "fechas",
+    "comandos",
+    "avisos",
+    "paneles"
+   ],
+   "instala": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex",
+   "fuente": "https://astryx.atmeta.com",
+   "licencia": "MIT",
+   "para": [
+    "app",
+    "dashboard"
+   ],
+   "nota": "Beta. No necesita Tailwind.",
+   "react": 19,
+   "orden": 2,
+   "paquetes": [
+    "@astryxdesign/core"
+   ]
+  },
+  {
+   "id": "react-aria",
+   "nombre": "React Aria Components",
+   "tipo": "base",
+   "cubre": [
+    "base",
+    "formularios",
+    "fechas",
+    "arrastrar"
+   ],
+   "instala": "npm install react-aria-components",
+   "fuente": "https://react-spectrum.adobe.com/react-aria/",
+   "licencia": "Apache-2.0",
+   "nota": "Solo comportamiento: el aspecto lo escribes tú. Para proyectos sin Tailwind o con marca muy propia.",
+   "orden": 3,
+   "paquetes": [
+    "react-aria-components"
+   ]
+  },
+  {
+   "id": "arc",
+   "nombre": "Arc",
+   "tipo": "libreria",
+   "cubre": [
+    "avisos",
+    "caracter",
+    "bloques-landing",
+    "carrusel",
+    "numeros"
+   ],
+   "instala": "npx shadcn@latest add https://uiarc.dev/r/<nombre>.json",
+   "fuente": "https://uiarc.dev/docs/introduction",
+   "licencia": "MIT; Pro de pago",
+   "para": [
+    "landing",
+    "app",
+    "portafolio"
+   ],
+   "con": [
+    "shadcn"
+   ],
+   "orden": 0
+  },
+  {
+   "id": "beui",
+   "nombre": "beUI",
+   "tipo": "libreria",
+   "cubre": [
+    "avisos",
+    "caracter",
+    "comandos",
+    "numeros",
+    "arrastrar"
+   ],
+   "instala": "npx shadcn@latest add @beui/<nombre>",
+   "fuente": "https://beui.dev",
+   "licencia": "MIT; planes de pago",
+   "para": [
+    "app",
+    "ia"
+   ],
+   "nota": "Agrega la dependencia motion.",
+   "con": [
+    "shadcn"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "affectui",
+   "nombre": "affectUI",
+   "tipo": "libreria",
+   "cubre": [
+    "chat-ia",
+    "aprobaciones"
+   ],
+   "instala": "npx shadcn@latest add https://www.affectui.com/r/<nombre>.json",
+   "fuente": "https://www.affectui.com",
+   "licencia": "MIT; Pro de pago",
+   "para": [
+    "ia"
+   ],
+   "nota": "Trae sus estilos dentro: hay que llevarlos a tus tokens.",
+   "react": 19,
+   "orden": 1
+  },
+  {
+   "id": "ai-elements",
+   "nombre": "AI Elements",
+   "tipo": "libreria",
+   "cubre": [
+    "chat-ia"
+   ],
+   "instala": "npx ai-elements@latest",
+   "fuente": "https://www.npmjs.com/package/ai-elements",
+   "licencia": "Apache-2.0",
+   "para": [
+    "ia"
+   ],
+   "con": [
+    "shadcn"
+   ],
+   "orden": 0,
+   "paquetes": [
+    "ai-elements"
+   ]
+  },
+  {
+   "id": "assistant-ui",
+   "nombre": "assistant-ui",
+   "tipo": "libreria",
+   "cubre": [
+    "chat-ia",
+    "aprobaciones"
+   ],
+   "instala": "npm install @assistant-ui/react",
+   "fuente": "https://www.npmjs.com/package/@assistant-ui/react",
+   "licencia": "MIT",
+   "para": [
+    "ia"
+   ],
+   "orden": 2,
+   "paquetes": [
+    "@assistant-ui/react"
+   ]
+  },
+  {
+   "id": "kobra",
+   "nombre": "Kobra Systems",
+   "tipo": "libreria",
+   "cubre": [
+    "caracter"
+   ],
+   "instala": "https://kobra.systems/install.md",
+   "fuente": "https://kobra.systems",
+   "licencia": "Gratis solo uso personal",
+   "con": [
+    "shadcn"
+   ],
+   "comercial": "pago",
+   "orden": 6
+  },
+  {
+   "id": "bencho",
+   "nombre": "Bencho",
+   "tipo": "libreria",
+   "cubre": [
+    "caracter"
+   ],
+   "instala": "https://bencho.dev/docs",
+   "fuente": "https://bencho.dev",
+   "licencia": "Sin confirmar",
+   "comercial": "confirmar",
+   "orden": 7
+  },
+  {
+   "id": "horizonx",
+   "nombre": "HorizonX",
+   "tipo": "libreria",
+   "cubre": [
+    "efectos",
+    "3d",
+    "bloques-landing"
+   ],
+   "instala": "claude mcp add --transport http horizonx https://horizonx.so/api/mcp",
+   "fuente": "https://horizonx.so",
+   "licencia": "Suscripción",
+   "para": [
+    "landing",
+    "portafolio"
+   ],
+   "costo": true,
+   "orden": 5
+  },
+  {
+   "id": "libraries-dev",
+   "nombre": "libraries.dev",
+   "tipo": "libreria",
+   "cubre": [
+    "efectos"
+   ],
+   "instala": "npm install border-beam",
+   "fuente": "https://libraries.dev",
+   "licencia": "MIT",
+   "para": [
+    "ia",
+    "landing",
+    "portafolio"
+   ],
+   "nota": "Un efecto por pantalla como máximo.",
+   "orden": 0
+  },
+  {
+   "id": "tanstack-table",
+   "nombre": "TanStack Table",
+   "tipo": "libreria",
+   "cubre": [
+    "tablas",
+    "tabla-avanzada"
+   ],
+   "instala": "npm install @tanstack/react-table",
+   "fuente": "https://www.npmjs.com/package/@tanstack/react-table",
+   "licencia": "MIT",
+   "nota": "Sin aspecto propio: usa tu tabla. La data-table de shadcn ya lo incluye.",
+   "orden": 0,
+   "paquetes": [
+    "@tanstack/react-table"
+   ]
+  },
+  {
+   "id": "tanstack-virtual",
+   "nombre": "TanStack Virtual",
+   "tipo": "libreria",
+   "cubre": [
+    "listas-largas"
+   ],
+   "instala": "npm install @tanstack/react-virtual",
+   "fuente": "https://www.npmjs.com/package/@tanstack/react-virtual",
+   "licencia": "MIT",
+   "nota": "Desde unos cientos de filas visibles a la vez.",
+   "paquetes": [
+    "@tanstack/react-virtual"
+   ]
+  },
+  {
+   "id": "ag-grid",
+   "nombre": "AG Grid Community",
+   "tipo": "libreria",
+   "cubre": [
+    "planilla"
+   ],
+   "instala": "npm install ag-grid-community ag-grid-react",
+   "fuente": "https://www.npmjs.com/package/ag-grid-community",
+   "licencia": "MIT; Enterprise de pago",
+   "para": [
+    "dashboard"
+   ],
+   "nota": "Pesada. Solo si se edita como planilla. Agrupar y pivotar son de pago.",
+   "paquetes": [
+    "ag-grid-community"
+   ]
+  },
+  {
+   "id": "react-hook-form",
+   "nombre": "React Hook Form + Zod",
+   "tipo": "libreria",
+   "cubre": [
+    "formularios",
+    "validacion"
+   ],
+   "instala": "npm install react-hook-form zod @hookform/resolvers",
+   "fuente": "https://www.npmjs.com/package/react-hook-form",
+   "licencia": "MIT",
+   "paquetes": [
+    "react-hook-form"
+   ],
+   "orden": 0
+  },
+  {
+   "id": "dnd-kit",
+   "nombre": "dnd kit",
+   "tipo": "libreria",
+   "cubre": [
+    "arrastrar"
+   ],
+   "instala": "npm install @dnd-kit/react",
+   "fuente": "https://www.npmjs.com/package/@dnd-kit/react",
+   "licencia": "MIT",
+   "nota": "@dnd-kit/react es la versión nueva, aún 0.x; @dnd-kit/core es la estable anterior. Da siempre otra forma con teclado.",
+   "paquetes": [
+    "@dnd-kit/react",
+    "@dnd-kit/core"
+   ],
+   "orden": 0
+  },
+  {
+   "id": "tiptap",
+   "nombre": "Tiptap",
+   "tipo": "libreria",
+   "cubre": [
+    "editor-texto"
+   ],
+   "instala": "npm install @tiptap/react @tiptap/starter-kit",
+   "fuente": "https://www.npmjs.com/package/@tiptap/react",
+   "licencia": "MIT; extras de pago",
+   "paquetes": [
+    "@tiptap/react"
+   ],
+   "orden": 0
+  },
+  {
+   "id": "lexical",
+   "nombre": "Lexical (Meta)",
+   "tipo": "libreria",
+   "cubre": [
+    "editor-texto"
+   ],
+   "instala": "npm install lexical @lexical/react",
+   "fuente": "https://www.npmjs.com/package/lexical",
+   "licencia": "MIT",
+   "nota": "Más control y más trabajo. Aún 0.x.",
+   "paquetes": [
+    "lexical"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "react-flow",
+   "nombre": "React Flow",
+   "tipo": "libreria",
+   "cubre": [
+    "diagrama"
+   ],
+   "instala": "npm install @xyflow/react",
+   "fuente": "https://www.npmjs.com/package/@xyflow/react",
+   "licencia": "MIT",
+   "paquetes": [
+    "@xyflow/react"
+   ]
+  },
+  {
+   "id": "maplibre",
+   "nombre": "MapLibre GL con react-map-gl",
+   "tipo": "libreria",
+   "cubre": [
+    "mapa"
+   ],
+   "instala": "npm install maplibre-gl react-map-gl",
+   "fuente": "https://www.npmjs.com/package/maplibre-gl",
+   "licencia": "BSD-3 y MIT",
+   "nota": "Hace falta un proveedor de mapas base: revisa su costo y atribución.",
+   "paquetes": [
+    "maplibre-gl"
+   ],
+   "orden": 0
+  },
+  {
+   "id": "leaflet",
+   "nombre": "Leaflet",
+   "tipo": "libreria",
+   "cubre": [
+    "mapa"
+   ],
+   "instala": "npm install leaflet",
+   "fuente": "https://www.npmjs.com/package/leaflet",
+   "licencia": "BSD-2",
+   "nota": "Más liviano, para puntos y capas simples.",
+   "paquetes": [
+    "leaflet"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "resizable",
+   "nombre": "React Resizable Panels",
+   "tipo": "libreria",
+   "cubre": [
+    "paneles"
+   ],
+   "instala": "npm install react-resizable-panels",
+   "fuente": "https://www.npmjs.com/package/react-resizable-panels",
+   "licencia": "MIT",
+   "nota": "shadcn resizable lo usa.",
+   "paquetes": [
+    "react-resizable-panels"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "embla",
+   "nombre": "Embla Carousel",
+   "tipo": "libreria",
+   "cubre": [
+    "carrusel"
+   ],
+   "instala": "npm install embla-carousel-react",
+   "fuente": "https://www.npmjs.com/package/embla-carousel-react",
+   "licencia": "MIT",
+   "paquetes": [
+    "embla-carousel-react"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "nuqs",
+   "nombre": "nuqs",
+   "tipo": "libreria",
+   "cubre": [
+    "filtros-en-url"
+   ],
+   "instala": "npm install nuqs",
+   "fuente": "https://www.npmjs.com/package/nuqs",
+   "licencia": "MIT",
+   "para": [
+    "dashboard",
+    "app"
+   ],
+   "nota": "Filtros y pestañas que se pueden compartir por enlace.",
+   "paquetes": [
+    "nuqs"
+   ]
+  },
+  {
+   "id": "next-intl",
+   "nombre": "next-intl",
+   "tipo": "libreria",
+   "cubre": [
+    "idiomas"
+   ],
+   "instala": "npm install next-intl",
+   "fuente": "https://www.npmjs.com/package/next-intl",
+   "licencia": "MIT",
+   "paquetes": [
+    "next-intl"
+   ],
+   "orden": 0,
+   "framework": "next"
+  },
+  {
+   "id": "i18next",
+   "nombre": "i18next",
+   "tipo": "libreria",
+   "cubre": [
+    "idiomas"
+   ],
+   "instala": "npm install i18next react-i18next",
+   "fuente": "https://www.npmjs.com/package/i18next",
+   "licencia": "MIT",
+   "paquetes": [
+    "i18next"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "react-email",
+   "nombre": "React Email",
+   "tipo": "libreria",
+   "cubre": [
+    "correo"
+   ],
+   "instala": "npm install react-email @react-email/components",
+   "fuente": "https://www.npmjs.com/package/react-email",
+   "licencia": "MIT",
+   "paquetes": [
+    "react-email",
+    "@react-email/components"
+   ]
+  },
+  {
+   "id": "react-pdf",
+   "nombre": "react-pdf (renderer)",
+   "tipo": "libreria",
+   "cubre": [
+    "pdf"
+   ],
+   "instala": "npm install @react-pdf/renderer",
+   "fuente": "https://www.npmjs.com/package/@react-pdf/renderer",
+   "licencia": "MIT",
+   "nota": "Para informes con datos. Para imprimir una pantalla, basta CSS de impresión.",
+   "paquetes": [
+    "@react-pdf/renderer"
+   ]
+  },
+  {
+   "id": "lucide",
+   "nombre": "Lucide",
+   "tipo": "iconos",
+   "cubre": [
+    "iconos"
+   ],
+   "instala": "npm install lucide-react",
+   "fuente": "https://www.npmjs.com/package/lucide-react",
+   "licencia": "ISC",
+   "nota": "El que usa shadcn. Muy visto: cambia grosor y tamaño.",
+   "orden": 0,
+   "paquetes": [
+    "lucide-react"
+   ]
+  },
+  {
+   "id": "tabler",
+   "nombre": "Tabler Icons",
+   "tipo": "iconos",
+   "cubre": [
+    "iconos"
+   ],
+   "instala": "npm install @tabler/icons-react",
+   "fuente": "https://www.npmjs.com/package/@tabler/icons-react",
+   "licencia": "MIT",
+   "para": [
+    "dashboard"
+   ],
+   "nota": "Catálogo más grande, útil en dominios técnicos.",
+   "orden": 1,
+   "paquetes": [
+    "@tabler/icons-react"
+   ]
+  },
+  {
+   "id": "phosphor",
+   "nombre": "Phosphor",
+   "tipo": "iconos",
+   "cubre": [
+    "iconos"
+   ],
+   "instala": "npm install @phosphor-icons/react",
+   "fuente": "https://www.npmjs.com/package/@phosphor-icons/react",
+   "licencia": "MIT",
+   "para": [
+    "landing",
+    "portafolio"
+   ],
+   "nota": "Seis pesos, con más carácter. Sin versión nueva desde mayo de 2025.",
+   "orden": 2,
+   "paquetes": [
+    "@phosphor-icons/react"
+   ]
+  },
+  {
+   "id": "css",
+   "nombre": "CSS nativo",
+   "tipo": "movimiento",
+   "cubre": [
+    "movimiento",
+    "scroll-narrado"
+   ],
+   "instala": "ninguna",
+   "fuente": "references/animacion.md",
+   "licencia": "—",
+   "nota": "Siempre primero. Recetas en assets/animaciones.css.",
+   "orden": 0
+  },
+  {
+   "id": "transitions-dev",
+   "nombre": "transitions.dev",
+   "tipo": "movimiento",
+   "cubre": [
+    "movimiento"
+   ],
+   "instala": "npx transitions-dev list",
+   "fuente": "https://transitions.dev",
+   "licencia": "Gratis, sin redistribuir la colección",
+   "orden": 1
+  },
+  {
+   "id": "view-transitions",
+   "nombre": "<ViewTransition> de React",
+   "tipo": "movimiento",
+   "cubre": [
+    "transicion-paginas"
+   ],
+   "instala": "ninguna, con Next.js 16.4 o superior",
+   "fuente": "references/animacion.md",
+   "licencia": "—",
+   "react": 19,
+   "orden": 0
+  },
+  {
+   "id": "motion",
+   "nombre": "Motion",
+   "tipo": "movimiento",
+   "cubre": [
+    "gestos"
+   ],
+   "instala": "npm install motion",
+   "fuente": "https://www.npmjs.com/package/motion",
+   "licencia": "MIT",
+   "orden": 2,
+   "paquetes": [
+    "motion",
+    "framer-motion"
+   ],
+   "nota": "Gestos, salidas de elementos y layout que CSS no resuelve."
+  },
+  {
+   "id": "gsap",
+   "nombre": "GSAP",
+   "tipo": "movimiento",
+   "cubre": [
+    "scroll-narrado",
+    "animacion-compleja"
+   ],
+   "instala": "npm install gsap @gsap/react",
+   "fuente": "https://www.npmjs.com/package/gsap",
+   "licencia": "Propia, gratis también comercial",
+   "para": [
+    "landing",
+    "portafolio"
+   ],
+   "nota": "No para crear editores visuales de animación que compitan con Webflow.",
+   "orden": 2,
+   "paquetes": [
+    "gsap"
+   ]
+  },
+  {
+   "id": "three",
+   "nombre": "React Three Fiber",
+   "tipo": "movimiento",
+   "cubre": [
+    "3d"
+   ],
+   "instala": "npm install three @react-three/fiber",
+   "fuente": "https://www.npmjs.com/package/@react-three/fiber",
+   "licencia": "MIT",
+   "para": [
+    "landing",
+    "portafolio"
+   ],
+   "nota": "Pesa y consume batería. Con alternativa estática.",
+   "paquetes": [
+    "@react-three/fiber"
+   ]
+  },
+  {
+   "id": "highcharts",
+   "nombre": "Highcharts",
+   "tipo": "graficos",
+   "cubre": [
+    "graficos"
+   ],
+   "instala": "npm install highcharts @highcharts/react",
+   "fuente": "https://www.highcharts.com",
+   "licencia": "Comercial: exige licencia",
+   "para": [
+    "dashboard"
+   ],
+   "nota": "Más tipos, accesibilidad y mapas.",
+   "comercial": "pago",
+   "orden": 0,
+   "paquetes": [
+    "highcharts"
+   ]
+  },
+  {
+   "id": "evilcharts",
+   "nombre": "EvilCharts",
+   "tipo": "graficos",
+   "cubre": [
+    "graficos"
+   ],
+   "instala": "https://evilcharts.com",
+   "fuente": "https://evilcharts.com",
+   "licencia": "MIT; Pro de pago",
+   "con": [
+    "shadcn"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "impeccable",
+   "nombre": "impeccable",
+   "tipo": "skill",
+   "cubre": [
+    "critica",
+    "pulir"
+   ],
+   "instala": "npx impeccable install",
+   "fuente": "https://github.com/pbakaus/impeccable",
+   "licencia": "Apache-2.0",
+   "nota": "Ofrece un hook: decide el usuario.",
+   "orden": 0
+  },
+  {
+   "id": "modern-web-guidance",
+   "nombre": "Modern Web Guidance",
+   "tipo": "skill",
+   "cubre": [
+    "web-actual"
+   ],
+   "instala": "npx modern-web-guidance@latest install",
+   "fuente": "https://github.com/GoogleChrome/modern-web-guidance",
+   "licencia": "Apache-2.0",
+   "nota": "También funciona sin instalar."
+  },
+  {
+   "id": "logo-design",
+   "nombre": "logo-design",
+   "tipo": "skill",
+   "cubre": [
+    "logo"
+   ],
+   "instala": "/plugin marketplace add kaankiziltug/logo-design-skill",
+   "fuente": "https://github.com/kaankiziltug/logo-design-skill",
+   "licencia": "MIT"
+  },
+  {
+   "id": "web-design-guidelines",
+   "nombre": "web-design-guidelines (Vercel)",
+   "tipo": "skill",
+   "cubre": [
+    "critica"
+   ],
+   "instala": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+   "fuente": "https://github.com/vercel-labs/agent-skills",
+   "licencia": "Ver repositorio",
+   "nota": "Descarga sus reglas al usarse.",
+   "orden": 2
+  },
+  {
+   "id": "react-best-practices",
+   "nombre": "react-best-practices (Vercel)",
+   "tipo": "skill",
+   "cubre": [
+    "rendimiento-react"
+   ],
+   "instala": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices",
+   "fuente": "https://github.com/vercel-labs/agent-skills",
+   "licencia": "MIT"
+  },
+  {
+   "id": "frontend-design",
+   "nombre": "frontend-design (Anthropic)",
+   "tipo": "skill",
+   "cubre": [
+    "direccion-visual"
+   ],
+   "instala": "npx skills add anthropics/skills --skill frontend-design",
+   "fuente": "https://github.com/anthropics/skills",
+   "licencia": "Ver repositorio",
+   "para": [
+    "landing",
+    "portafolio"
+   ],
+   "nota": "Puede venir ya incluida en Claude.",
+   "orden": 0
+  },
+  {
+   "id": "ui-ux-pro-max",
+   "nombre": "ui-ux-pro-max",
+   "tipo": "skill",
+   "cubre": [
+    "direccion-visual"
+   ],
+   "instala": "ver su README",
+   "fuente": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "licencia": "MIT",
+   "nota": "Lo útil ya está resumido en ux.md y tipografia.md.",
+   "orden": 2
+  },
+  {
+   "id": "web-animation-skills",
+   "nombre": "web-animation-skills",
+   "tipo": "skill",
+   "cubre": [
+    "animacion-compleja"
+   ],
+   "instala": "npx skills add iart-ai/web-animation-skills",
+   "fuente": "https://github.com/iart-ai/web-animation-skills",
+   "licencia": "MIT",
+   "para": [
+    "landing",
+    "portafolio"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "shadcn-skill",
+   "nombre": "Skill de shadcn",
+   "tipo": "skill",
+   "cubre": [
+    "base-al-dia"
+   ],
+   "instala": "npx skills add shadcn/ui",
+   "fuente": "https://ui.shadcn.com/docs",
+   "licencia": "MIT",
+   "con": [
+    "shadcn"
+   ],
+   "orden": 0
+  },
+  {
+   "id": "mcp-shadcn",
+   "nombre": "MCP de shadcn",
+   "tipo": "mcp",
+   "cubre": [
+    "base-al-dia"
+   ],
+   "instala": "npx shadcn@latest mcp init --client claude",
+   "fuente": "https://ui.shadcn.com/docs/mcp",
+   "licencia": "MIT",
+   "nota": "Útil si usas registros propios o varios. Para lo demás basta la CLI.",
+   "con": [
+    "shadcn"
+   ],
+   "orden": 1
+  },
+  {
+   "id": "mcp-figma",
+   "nombre": "MCP de Figma",
+   "tipo": "mcp",
+   "cubre": [
+    "figma"
+   ],
+   "instala": "claude mcp add --transport http figma https://mcp.figma.com/mcp",
+   "fuente": "https://github.com/figma/mcp-server-guide",
+   "licencia": "Servicio de Figma",
+   "nota": "Con plan Starter o asiento de solo ver o colaborar: hasta 6 llamadas al mes. Se necesita asiento Dev o Full."
+  },
+  {
+   "id": "mcp-devtools",
+   "nombre": "Chrome DevTools MCP",
+   "tipo": "mcp",
+   "cubre": [
+    "revisar-navegador",
+    "rendimiento"
+   ],
+   "instala": "claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --no-usage-statistics",
+   "fuente": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "licencia": "BSD-3",
+   "nota": "Consola, red y trazas. Envía estadísticas de uso salvo con --no-usage-statistics.",
+   "orden": 1
+  },
+  {
+   "id": "mcp-playwright",
+   "nombre": "Playwright MCP",
+   "tipo": "mcp",
+   "cubre": [
+    "revisar-navegador"
+   ],
+   "instala": "claude mcp add playwright -- npx -y @playwright/mcp@latest",
+   "fuente": "https://github.com/microsoft/playwright-mcp",
+   "licencia": "Apache-2.0",
+   "nota": "Recorrer flujos y sacar capturas. Si Claude ya tiene un navegador, no hace falta.",
+   "orden": 0
+  },
+  {
+   "id": "mcp-context7",
+   "nombre": "Context7",
+   "tipo": "mcp",
+   "cubre": [
+    "docs-al-dia"
+   ],
+   "instala": "claude mcp add context7 -- npx -y @upstash/context7-mcp@latest",
+   "fuente": "https://github.com/upstash/context7",
+   "licencia": "MIT",
+   "nota": "Documentación actual de librerías. Servicio de terceros: no envíes código privado."
+  },
+  {
+   "id": "mcp-storybook",
+   "nombre": "MCP de Storybook",
+   "tipo": "mcp",
+   "cubre": [
+    "vitrina-conectada"
+   ],
+   "instala": "npx storybook add @storybook/addon-mcp",
+   "fuente": "https://www.npmjs.com/package/@storybook/addon-mcp",
+   "licencia": "MIT",
+   "nota": "El agente lee tus componentes documentados.",
+   "pide": [
+    "storybook"
+   ]
+  },
+  {
+   "id": "mcp-mobbin",
+   "nombre": "MCP de Mobbin",
+   "tipo": "mcp",
+   "cubre": [
+    "referencias"
+   ],
+   "instala": "claude mcp add --transport http mobbin https://api.mobbin.com/mcp",
+   "fuente": "https://github.com/mobbin/mcp",
+   "licencia": "Servicio; revisar plan",
+   "nota": "Pantallas reales de apps publicadas, como referencia y no para copiar.",
+   "costo": true
+  },
+  {
+   "id": "mcp-magicui",
+   "nombre": "MCP de Magic UI",
+   "tipo": "mcp",
+   "cubre": [
+    "efectos"
+   ],
+   "instala": "npx @magicuidesign/cli@latest install claude",
+   "fuente": "https://github.com/magicuidesign/mcp",
+   "licencia": "MIT",
+   "para": [
+    "landing",
+    "portafolio"
+   ],
+   "con": [
+    "shadcn"
+   ],
+   "orden": 2
+  },
+  {
+   "id": "storybook",
+   "nombre": "Storybook",
+   "tipo": "herramienta",
+   "cubre": [
+    "vitrina"
+   ],
+   "instala": "npm create storybook@latest",
+   "fuente": "https://www.npmjs.com/package/storybook",
+   "licencia": "MIT",
+   "nota": "Desde unos 15 componentes o más de un proyecto. Antes, una página /sistema.",
+   "paquetes": [
+    "storybook"
+   ]
+  },
+  {
+   "id": "axe",
+   "nombre": "axe-core con Playwright",
+   "tipo": "herramienta",
+   "cubre": [
+    "accesibilidad"
+   ],
+   "instala": "npm install -D @axe-core/playwright",
+   "fuente": "https://www.npmjs.com/package/@axe-core/playwright",
+   "licencia": "MPL-2.0",
+   "nota": "Detecta una parte: igual prueba teclado y lector de pantalla.",
+   "paquetes": [
+    "@axe-core/playwright",
+    "axe-core"
+   ]
+  },
+  {
+   "id": "lighthouse",
+   "nombre": "Lighthouse",
+   "tipo": "herramienta",
+   "cubre": [
+    "rendimiento"
+   ],
+   "instala": "npx lighthouse <url>",
+   "fuente": "https://www.npmjs.com/package/lighthouse",
+   "licencia": "Apache-2.0",
+   "orden": 0
+  },
+  {
+   "id": "style-dictionary",
+   "nombre": "Style Dictionary",
+   "tipo": "herramienta",
+   "cubre": [
+    "tokens-multiplataforma"
+   ],
+   "instala": "npm install -D style-dictionary",
+   "fuente": "https://www.npmjs.com/package/style-dictionary",
+   "licencia": "Apache-2.0",
+   "nota": "Solo si los tokens van a web y también a iOS, Android o Figma.",
+   "paquetes": [
+    "style-dictionary"
+   ]
+  },
+  {
+   "id": "auditor",
+   "nombre": "auditar_ds.py, contraste.py, revisar_movimiento.py",
+   "tipo": "herramienta",
+   "cubre": [
+    "coherencia"
+   ],
+   "instala": "incluidos en esta skill",
+   "fuente": "SKILL.md",
+   "licencia": "—"
+  }
+ ]
+}

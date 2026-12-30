@@ -8,7 +8,7 @@ Acuerdo: `docs/BRIEF.md`. Actualizado: YYYY-MM-DD.
 - [ ] FJ-04 Dirección visual y sistema (forja-ui-ux)
 - [ ] FJ-05 Primer recorrido completo: [nombre]
 - [ ] FJ-06 Recorrido: [nombre]
-- [ ] FJ-07 Revisión antes de salir
+- [ ] FJ-07 Revisión y salida (forja-deploy)
 
 ## Detalle
 ### FJ-02 Modelo de datos

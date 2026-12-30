@@ -1,0 +1,20 @@
+{
+  "proyecto": "Casos tipo de forja-deploy",
+  "iva": "costo",
+  "opciones": [
+    {"nombre": "A. Gratis para probar", "para": "Prueba o proyecto personal. Acepta que se pause.",
+     "items": [{"id": "cloudflare-free", "uso": {"solicitudes_dia": 2000}}, {"id": "supabase-free", "uso": {"disco_gb": 0.2, "egreso_gb": 1, "archivos_gb": 0.5, "usuarios": 50}}]},
+    {"nombre": "B. Un servidor con SQLite", "para": "Herramienta interna o app chica, hasta decenas de personas a la vez.",
+     "items": [{"id": "lightsail-2gb", "uso": {"instantaneas_gb": [20, 60]}}, {"id": "cloudflare-r2", "uso": {"archivos_gb": [5, 30], "clase_a_m": [0.1, 1], "clase_b_m": 0.1}}]},
+    {"nombre": "C. Un servidor con PostgreSQL propio", "para": "Lo mismo, con más datos o varios procesos escribiendo.",
+     "items": [{"id": "lightsail-4gb", "uso": {"instantaneas_gb": [40, 120]}}, {"id": "cloudflare-r2", "uso": {"archivos_gb": [20, 100], "clase_a_m": 0.2, "clase_b_m": 0.2}}]},
+    {"nombre": "D. Next.js con Supabase", "para": "Producto web con cuentas de usuario y poca lógica propia de servidor.",
+     "items": [{"id": "vercel-pro", "uso": {"funciones_m": [1, 5], "cpu_h": [5, 40], "memoria_gbh": [100, 800]}}, {"id": "supabase-pro", "uso": {"disco_gb": [4, 20], "egreso_gb": [50, 300], "archivos_gb": [10, 150], "usuarios": [500, 5000]}}]},
+    {"nombre": "E. API, trabajos y PostgreSQL en Railway", "para": "Backend en Python o Node con tareas en segundo plano.",
+     "items": [{"id": "railway-pro", "uso": {"ram_gb": [1.5, 4], "cpu": [0.2, 1], "volumen_gb": [5, 30], "egreso_gb": [10, 100]}}]},
+    {"nombre": "F. Lo mismo en Render", "para": "Precio más parejo; cada pieza tiene un tamaño fijo.",
+     "items": [{"id": "render-pro", "uso": {"egreso_gb": [10, 100]}}, {"nombre": "Render: 2 servicios de 512 MB (API y trabajos)", "usd": 14, "fuente": "https://render.com/pricing"}, {"id": "render-postgres-1gb", "uso": {"disco_gb": [5, 30]}}, {"id": "render-redis-256mb"}]},
+    {"nombre": "G. Producto en crecimiento", "para": "Clientes que pagan, 2 desarrolladores, ambiente de pruebas y recuperación fina.",
+     "items": [{"id": "vercel-pro", "cantidad": 2, "uso": {"funciones_m": [5, 30], "cpu_h": [40, 200], "memoria_gbh": [800, 4000]}}, {"id": "supabase-pro", "uso": {"disco_gb": [30, 100], "egreso_gb": [200, 600], "archivos_gb": [100, 500], "usuarios": [5000, 50000]}}, {"id": "supabase-medium"}, {"id": "supabase-pitr"}, {"id": "supabase-proyecto"}]}
+  ]
+}

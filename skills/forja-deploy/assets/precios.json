@@ -1,0 +1,630 @@
+{
+ "verificado": "2026-12-30",
+ "dolar_referencia": {
+  "valor": 1019.27,
+  "fecha": "2026-12-29",
+  "fuente": "https://www.bcentral.cl (dólar observado)"
+ },
+ "moneda": "USD, sin impuestos, por mes",
+ "items": {
+  "supabase-free": {
+   "nombre": "Supabase Free",
+   "capa": "base",
+   "fijo": 0,
+   "fuente": "https://supabase.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "tope": 0.5
+    },
+    "egreso_gb": {
+     "tope": 5
+    },
+    "archivos_gb": {
+     "tope": 1
+    },
+    "usuarios": {
+     "tope": 50000
+    }
+   },
+   "nota": "Se pausa tras 1 semana sin actividad. Sin respaldos automáticos. Máximo 2 proyectos activos."
+  },
+  "supabase-pro": {
+   "nombre": "Supabase Pro",
+   "capa": "base",
+   "fijo": 25,
+   "fuente": "https://supabase.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 8,
+     "precio": 0.125
+    },
+    "egreso_gb": {
+     "incluido": 250,
+     "precio": 0.09
+    },
+    "archivos_gb": {
+     "incluido": 100,
+     "precio": 0.0213
+    },
+    "usuarios": {
+     "incluido": 100000,
+     "precio": 0.00325
+    }
+   },
+   "nota": "Incluye un proyecto con cómputo Micro (1 GB). Respaldo diario, 7 días. Tope de gasto activo por defecto."
+  },
+  "supabase-proyecto": {
+   "nombre": "Supabase: proyecto adicional (pruebas)",
+   "capa": "base",
+   "fijo": 10,
+   "fuente": "https://supabase.com/pricing",
+   "nota": "Desde, con cómputo Micro."
+  },
+  "supabase-small": {
+   "nombre": "Supabase: cómputo Small (2 GB)",
+   "capa": "base",
+   "fijo": 5,
+   "fuente": "https://supabase.com/pricing",
+   "nota": "Diferencia sobre el Micro ya incluido en Pro."
+  },
+  "supabase-medium": {
+   "nombre": "Supabase: cómputo Medium (4 GB)",
+   "capa": "base",
+   "fijo": 50,
+   "fuente": "https://supabase.com/pricing",
+   "nota": "Diferencia sobre el Micro ya incluido en Pro."
+  },
+  "supabase-large": {
+   "nombre": "Supabase: cómputo Large (8 GB)",
+   "capa": "base",
+   "fijo": 100,
+   "fuente": "https://supabase.com/pricing",
+   "nota": "Diferencia sobre el Micro ya incluido en Pro."
+  },
+  "supabase-xl": {
+   "nombre": "Supabase: cómputo Xl (16 GB)",
+   "capa": "base",
+   "fijo": 200,
+   "fuente": "https://supabase.com/pricing",
+   "nota": "Diferencia sobre el Micro ya incluido en Pro."
+  },
+  "supabase-pitr": {
+   "nombre": "Supabase: recuperación a un instante, 7 días",
+   "capa": "base",
+   "fijo": 100,
+   "fuente": "https://supabase.com/pricing"
+  },
+  "vercel-hobby": {
+   "nombre": "Vercel Hobby",
+   "capa": "web",
+   "fijo": 0,
+   "fuente": "https://vercel.com/pricing",
+   "uso": {
+    "egreso_gb": {
+     "tope": 100
+    },
+    "funciones_m": {
+     "tope": 1
+    },
+    "cpu_h": {
+     "tope": 4
+    }
+   },
+   "nota": "No permite comprar uso adicional: al pasarse, se pausa. Confirmar en sus términos si admite uso comercial."
+  },
+  "vercel-pro": {
+   "nombre": "Vercel Pro, por desarrollador",
+   "capa": "web",
+   "fijo": 20,
+   "fuente": "https://vercel.com/pricing",
+   "uso": {
+    "funciones_m": {
+     "incluido": 0,
+     "precio": 0.6
+    },
+    "cpu_h": {
+     "incluido": 0,
+     "precio": 0.128
+    },
+    "memoria_gbh": {
+     "incluido": 0,
+     "precio": 0.0106
+    }
+   },
+   "nota": "Trae US$20 de crédito de uso. La transferencia se cobra por región: revisarla. Activar el límite de gasto.",
+   "credito": 20
+  },
+  "railway-hobby": {
+   "nombre": "Railway Hobby",
+   "capa": "todo",
+   "fijo": 0,
+   "fuente": "https://railway.com/pricing",
+   "uso": {
+    "ram_gb": {
+     "incluido": 0,
+     "precio": 10.01
+    },
+    "cpu": {
+     "incluido": 0,
+     "precio": 20.01
+    },
+    "volumen_gb": {
+     "incluido": 0,
+     "precio": 0.16
+    },
+    "egreso_gb": {
+     "incluido": 0,
+     "precio": 0.05
+    }
+   },
+   "nota": "Un solo desarrollador, volumen hasta 5 GB. RAM y CPU son el promedio usado, no el máximo.",
+   "minimo": 5
+  },
+  "railway-pro": {
+   "nombre": "Railway Pro",
+   "capa": "todo",
+   "fijo": 0,
+   "fuente": "https://railway.com/pricing",
+   "uso": {
+    "ram_gb": {
+     "incluido": 0,
+     "precio": 10.01
+    },
+    "cpu": {
+     "incluido": 0,
+     "precio": 20.01
+    },
+    "volumen_gb": {
+     "incluido": 0,
+     "precio": 0.16
+    },
+    "egreso_gb": {
+     "incluido": 0,
+     "precio": 0.05
+    }
+   },
+   "nota": "RAM y CPU son el promedio usado, no el máximo.",
+   "minimo": 20
+  },
+  "render-estatico": {
+   "nombre": "Render: sitio estático",
+   "capa": "web",
+   "fijo": 0,
+   "fuente": "https://render.com/pricing"
+  },
+  "render-hobby": {
+   "nombre": "Render: plan Hobby",
+   "capa": "todo",
+   "fijo": 0,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "egreso_gb": {
+     "incluido": 5,
+     "precio": 0.15
+    }
+   }
+  },
+  "render-pro": {
+   "nombre": "Render: plan Pro",
+   "capa": "todo",
+   "fijo": 25,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "egreso_gb": {
+     "incluido": 25,
+     "precio": 0.15
+    }
+   }
+  },
+  "render-servicio-512mb": {
+   "nombre": "Render: servicio de 512 MB",
+   "capa": "backend",
+   "fijo": 7,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.25
+    }
+   }
+  },
+  "render-servicio-2gb": {
+   "nombre": "Render: servicio de 2 GB",
+   "capa": "backend",
+   "fijo": 25,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.25
+    }
+   }
+  },
+  "render-servicio-4gb": {
+   "nombre": "Render: servicio de 4 GB",
+   "capa": "backend",
+   "fijo": 85,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.25
+    }
+   }
+  },
+  "render-postgres-256mb": {
+   "nombre": "Render: Postgres de 256 MB",
+   "capa": "base",
+   "fijo": 6,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.3
+    }
+   }
+  },
+  "render-postgres-1gb": {
+   "nombre": "Render: Postgres de 1 GB",
+   "capa": "base",
+   "fijo": 19,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.3
+    }
+   }
+  },
+  "render-postgres-2gb": {
+   "nombre": "Render: Postgres de 2 GB",
+   "capa": "base",
+   "fijo": 40,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.3
+    }
+   }
+  },
+  "render-postgres-4gb": {
+   "nombre": "Render: Postgres de 4 GB",
+   "capa": "base",
+   "fijo": 55,
+   "fuente": "https://render.com/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.3
+    }
+   }
+  },
+  "render-redis-256mb": {
+   "nombre": "Render: Key Value de 256 MB",
+   "capa": "cola",
+   "fijo": 10,
+   "fuente": "https://render.com/pricing"
+  },
+  "neon-free": {
+   "nombre": "Neon Free",
+   "capa": "base",
+   "fijo": 0,
+   "fuente": "https://neon.com/pricing",
+   "uso": {
+    "cu_h": {
+     "tope": 100
+    },
+    "disco_gb": {
+     "tope": 1
+    },
+    "egreso_gb": {
+     "tope": 5
+    }
+   },
+   "nota": "Se duerme a los 5 minutos y no se puede evitar."
+  },
+  "neon-launch": {
+   "nombre": "Neon Launch",
+   "capa": "base",
+   "fijo": 0,
+   "fuente": "https://neon.com/pricing",
+   "uso": {
+    "cu_h": {
+     "incluido": 0,
+     "precio": 0.106
+    },
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.35
+    },
+    "egreso_gb": {
+     "incluido": 500,
+     "precio": 0.09
+    }
+   },
+   "nota": "1 CU encendida todo el mes son 730 horas."
+  },
+  "turso-free": {
+   "nombre": "Turso Free (SQLite administrado)",
+   "capa": "base",
+   "fijo": 0,
+   "fuente": "https://turso.tech/pricing",
+   "uso": {
+    "disco_gb": {
+     "tope": 5
+    },
+    "lecturas_m": {
+     "tope": 500
+    },
+    "escrituras_m": {
+     "tope": 10
+    }
+   }
+  },
+  "turso-developer": {
+   "nombre": "Turso Developer",
+   "capa": "base",
+   "fijo": 4.99,
+   "fuente": "https://turso.tech/pricing",
+   "uso": {
+    "disco_gb": {
+     "tope": 9
+    },
+    "lecturas_m": {
+     "tope": 2500
+    },
+    "escrituras_m": {
+     "tope": 25
+    }
+   },
+   "nota": "Precio con pago anual. Permite excedentes con costo."
+  },
+  "turso-scaler": {
+   "nombre": "Turso Scaler",
+   "capa": "base",
+   "fijo": 24.92,
+   "fuente": "https://turso.tech/pricing",
+   "uso": {
+    "disco_gb": {
+     "tope": 24
+    },
+    "lecturas_m": {
+     "tope": 100000
+    },
+    "escrituras_m": {
+     "tope": 100
+    }
+   },
+   "nota": "Precio con pago anual. Permite excedentes con costo."
+  },
+  "cloudflare-free": {
+   "nombre": "Cloudflare Workers y sitio estático, gratis",
+   "capa": "web",
+   "fijo": 0,
+   "fuente": "https://developers.cloudflare.com/workers/platform/pricing/",
+   "uso": {
+    "solicitudes_dia": {
+     "tope": 100000
+    }
+   },
+   "nota": "10 ms de CPU por solicitud. Los archivos estáticos no cuentan."
+  },
+  "cloudflare-pago": {
+   "nombre": "Cloudflare Workers Paid",
+   "capa": "web",
+   "fijo": 5,
+   "fuente": "https://developers.cloudflare.com/workers/platform/pricing/",
+   "uso": {
+    "solicitudes_m": {
+     "incluido": 10,
+     "precio": 0.3
+    },
+    "cpu_ms_m": {
+     "incluido": 30,
+     "precio": 0.02
+    }
+   },
+   "nota": "No cobra transferencia."
+  },
+  "cloudflare-d1": {
+   "nombre": "Cloudflare D1 (SQLite administrado), con Workers Paid",
+   "capa": "base",
+   "fijo": 0,
+   "fuente": "https://developers.cloudflare.com/workers/platform/pricing/",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.75
+    },
+    "lecturas_m": {
+     "incluido": 25000,
+     "precio": 0.001
+    },
+    "escrituras_m": {
+     "incluido": 50,
+     "precio": 1.0
+    }
+   }
+  },
+  "cloudflare-r2": {
+   "nombre": "Cloudflare R2 (archivos)",
+   "capa": "archivos",
+   "fijo": 0,
+   "fuente": "https://developers.cloudflare.com/workers/platform/pricing/",
+   "uso": {
+    "archivos_gb": {
+     "incluido": 10,
+     "precio": 0.0185
+    },
+    "clase_a_m": {
+     "incluido": 1,
+     "precio": 4.5
+    },
+    "clase_b_m": {
+     "incluido": 10,
+     "precio": 0.36
+    }
+   },
+   "nota": "Sin cobro de salida. Tarifa de almacenamiento vigente desde el 1 de enero de 2027."
+  },
+  "hetzner-entrada": {
+   "nombre": "Hetzner Cloud, plan de entrada",
+   "capa": "servidor",
+   "fijo": 5.49,
+   "fuente": "https://www.hetzner.com/cloud/",
+   "nota": "Precio «desde», sin IVA. Confirmar CPU, RAM y ubicación. Sin sede en Sudamérica.",
+   "moneda": "EUR"
+  },
+  "digitalocean-droplet": {
+   "nombre": "DigitalOcean Droplet, plan de entrada",
+   "capa": "servidor",
+   "fijo": 4,
+   "fuente": "https://www.digitalocean.com/pricing",
+   "nota": "Precio «desde». Respaldo semanal: 20 % más; diario: 30 %."
+  },
+  "digitalocean-base": {
+   "nombre": "DigitalOcean: base administrada de entrada",
+   "capa": "base",
+   "fijo": 15,
+   "fuente": "https://www.digitalocean.com/pricing",
+   "nota": "Precio «desde»."
+  },
+  "lightsail-1gb": {
+   "nombre": "AWS Lightsail de 1 GB",
+   "capa": "servidor",
+   "fijo": 7,
+   "fuente": "https://aws.amazon.com/lightsail/pricing/",
+   "uso": {
+    "instantaneas_gb": {
+     "incluido": 0,
+     "precio": 0.05
+    }
+   },
+   "nota": "Incluye 2 TB de transferencia; en São Paulo, la mitad."
+  },
+  "lightsail-2gb": {
+   "nombre": "AWS Lightsail de 2 GB",
+   "capa": "servidor",
+   "fijo": 12,
+   "fuente": "https://aws.amazon.com/lightsail/pricing/",
+   "uso": {
+    "instantaneas_gb": {
+     "incluido": 0,
+     "precio": 0.05
+    }
+   },
+   "nota": "Incluye 3 TB de transferencia; en São Paulo, la mitad."
+  },
+  "lightsail-4gb": {
+   "nombre": "AWS Lightsail de 4 GB",
+   "capa": "servidor",
+   "fijo": 24,
+   "fuente": "https://aws.amazon.com/lightsail/pricing/",
+   "uso": {
+    "instantaneas_gb": {
+     "incluido": 0,
+     "precio": 0.05
+    }
+   },
+   "nota": "Incluye 4 TB de transferencia; en São Paulo, la mitad."
+  },
+  "lightsail-8gb": {
+   "nombre": "AWS Lightsail de 8 GB",
+   "capa": "servidor",
+   "fijo": 44,
+   "fuente": "https://aws.amazon.com/lightsail/pricing/",
+   "uso": {
+    "instantaneas_gb": {
+     "incluido": 0,
+     "precio": 0.05
+    }
+   },
+   "nota": "Incluye 5 TB de transferencia; en São Paulo, la mitad."
+  },
+  "lightsail-base-1gb": {
+   "nombre": "AWS Lightsail: base administrada de 1 GB",
+   "capa": "base",
+   "fijo": 15,
+   "fuente": "https://aws.amazon.com/lightsail/pricing/",
+   "nota": "Alta disponibilidad: el doble. Sin cifrado de datos."
+  },
+  "lightsail-base-2gb": {
+   "nombre": "AWS Lightsail: base administrada de 2 GB",
+   "capa": "base",
+   "fijo": 30,
+   "fuente": "https://aws.amazon.com/lightsail/pricing/",
+   "nota": "Alta disponibilidad: el doble. Sin cifrado de datos."
+  },
+  "lightsail-base-4gb": {
+   "nombre": "AWS Lightsail: base administrada de 4 GB",
+   "capa": "base",
+   "fijo": 60,
+   "fuente": "https://aws.amazon.com/lightsail/pricing/",
+   "nota": "Alta disponibilidad: el doble."
+  },
+  "fly-256mb": {
+   "nombre": "Fly.io: máquina compartida de 256 MB",
+   "capa": "backend",
+   "fijo": 2.19,
+   "fuente": "https://docs.fly.io/about/pricing",
+   "uso": {
+    "volumen_gb": {
+     "incluido": 0,
+     "precio": 0.15
+    },
+    "egreso_gb": {
+     "incluido": 0,
+     "precio": 0.04
+    }
+   },
+   "nota": "Precio de Virginia. Santiago (scl) y São Paulo (gru) tienen tarifa propia: confirmarla."
+  },
+  "fly-512mb": {
+   "nombre": "Fly.io: máquina compartida de 512 MB",
+   "capa": "backend",
+   "fijo": 3.69,
+   "fuente": "https://docs.fly.io/about/pricing",
+   "uso": {
+    "volumen_gb": {
+     "incluido": 0,
+     "precio": 0.15
+    },
+    "egreso_gb": {
+     "incluido": 0,
+     "precio": 0.04
+    }
+   },
+   "nota": "Precio de Virginia. Santiago (scl) y São Paulo (gru) tienen tarifa propia: confirmarla."
+  },
+  "fly-1gb": {
+   "nombre": "Fly.io: máquina compartida de 1 GB",
+   "capa": "backend",
+   "fijo": 6.7,
+   "fuente": "https://docs.fly.io/about/pricing",
+   "uso": {
+    "volumen_gb": {
+     "incluido": 0,
+     "precio": 0.15
+    },
+    "egreso_gb": {
+     "incluido": 0,
+     "precio": 0.04
+    }
+   },
+   "nota": "Precio de Virginia. Santiago (scl) y São Paulo (gru) tienen tarifa propia: confirmarla."
+  },
+  "fly-postgres-basic": {
+   "nombre": "Fly.io: Managed Postgres Basic",
+   "capa": "base",
+   "fijo": 38,
+   "fuente": "https://docs.fly.io/about/pricing",
+   "uso": {
+    "disco_gb": {
+     "incluido": 0,
+     "precio": 0.28
+    }
+   }
+  }
+ }
+}

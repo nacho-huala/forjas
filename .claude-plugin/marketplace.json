@@ -6,7 +6,7 @@
     {
       "name": "forjas",
       "source": "./",
-      "description": "Dirige, diseña, construye, audita y documenta proyectos web: forja, forja-docs, forja-db, forja-backend y forja-ui-ux."
+      "description": "Dirige, diseña, construye, audita, documenta y despliega proyectos web: forja, forja-docs, forja-db, forja-backend, forja-ui-ux y forja-deploy."
     }
   ]
 }

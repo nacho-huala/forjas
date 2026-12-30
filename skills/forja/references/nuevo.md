@@ -54,11 +54,15 @@ El más importante, de la pantalla a la base y de vuelta, con datos reales de pr
 ## 6. Los demás recorridos
 Uno por ítem, con el modo **Cambio** (`cambio.md`). El orden lo da el valor, no la facilidad.
 
-## 7. Salida
+## 7. Salida — `forja-deploy`
+El modo Evaluar conviene **antes**, junto con la fase 3: dónde va a correr cambia el motor, las tareas en segundo plano y el costo. Para una prueba personal basta su versión corta. Aquí se prepara y se ejecuta.
+
 Solo si va a producción o la usará otra gente:
 - `forja-backend` y `forja-db`, modo Auditar: seguridad, respaldos **restaurados de prueba**, límites.
 - `forja-ui-ux`: revisión de uso en los recorridos, accesibilidad y rendimiento.
 - `forja-docs`: README probado en una copia limpia y sitio, si el equipo lo quiere.
 - Con dinero, salud o muchos datos personales, recomienda una revisión de seguridad independiente.
+
+- `forja-deploy`, modo Desplegar: ensayo, salida y vuelta atrás probada.
 
 Desplegar lo decide y aprueba el usuario.

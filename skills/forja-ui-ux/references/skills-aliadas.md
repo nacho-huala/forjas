@@ -8,6 +8,8 @@ Forja dirige; estas skills aportan oficio especializado. Verificado el 2026-12-2
 | **modern-web-guidance** | Patrones web actuales con sus fallbacks | Consulta directa con `npx`, sin instalar |
 | **logo-design** | Logo desde el brief hasta los archivos finales | Ofrece instalarla; no improvises un logo final |
 
+Esta página detalla las tres principales; las demás, y los MCP, están en el catálogo (`caja-de-herramientas.md`).
+
 Mira primero si ya aparecen en la lista de skills disponibles; el nombre puede llevar prefijo de plugin. Si faltan, propone los comandos en un mensaje y espera un sí: escriben en la configuración del agente. En entornos sin terminal, indica el plan B y sigue.
 
 ## impeccable
